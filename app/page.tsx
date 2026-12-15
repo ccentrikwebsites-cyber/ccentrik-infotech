@@ -46,7 +46,7 @@ export default function Home() {
               <p className="mt-5 max-w-md text-base leading-7 text-copy">Planning an SAP implementation, connecting your systems or exploring AI? Tell us what your team needs.</p>
               <a href="mailto:reachus@ccentrik.com" className="mt-7 inline-block text-lg font-semibold text-brand underline decoration-brand/25 underline-offset-8">reachus@ccentrik.com</a>
               <p className="mt-5 text-sm leading-7 text-copy">Noida, India<br />Monday–Friday, 9:30 AM–6:30 PM IST</p>
-              <p className="mt-8 max-w-sm text-sm leading-6 text-copy">This form opens a prepared enquiry in your email app, ready for you to send.</p>
+              <p className="mt-8 max-w-sm text-sm leading-6 text-copy">Send your enquiry directly to our team. We&apos;ll get in touch to discuss the next steps.</p>
             </div>
             <div className="rounded-3xl bg-white p-6 shadow-[0_16px_48px_rgba(11,27,51,.05)] ring-1 ring-ink/8 sm:p-9"><ContactForm /></div>
           </div>

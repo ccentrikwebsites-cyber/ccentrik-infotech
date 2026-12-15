@@ -8,7 +8,7 @@ export default function ResolvedProductPage() {
   return <PageShell className="sellora-page resolved-page">
     <header className="sellora-intro site-container"><Link className="sellora-back" href="/products">← All products</Link>
       <div className="sellora-intro-row"><ResolvedLogo /><p>IT service management by Ccentrik</p></div>
-      <h1>A clear path from<br />request to resolution.</h1><p>Meet Resolved. Give your IT team one place to manage requests, support your people and keep everyday work moving.</p>
+      <h1>A clear path from<br />{" "}request to resolution.</h1><p>Meet Resolved. Give your IT team one place to manage requests, support your people and keep everyday work moving.</p>
       <nav className="sellora-story-nav" aria-label="Explore Resolved"><a href="#request">Request</a><span aria-hidden="true">→</span><a href="#resolve">Resolve</a><span aria-hidden="true">→</span><a href="#improve">Improve</a></nav>
     </header>
     <div className="site-container sellora-story"><ResolvedBanners /></div>

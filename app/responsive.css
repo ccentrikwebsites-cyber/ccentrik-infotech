@@ -187,3 +187,58 @@
   .photo-rail .photo-card-caption { min-height: 58px; padding: 14px 16px; }
   .photo-rail-controls { padding-bottom: 12px; }
 }
+.chat-avatar { width: min(28dvh, 18rem); height: min(28dvh, 18rem); }
+.jt[data-locked="true"] { touch-action: none; overscroll-behavior: contain; }
+@media (max-width: 900px) {
+  .chat-avatar { width: clamp(48px, 12dvh, 96px); height: clamp(48px, 12dvh, 96px); }
+  .jt { height: 100svh; min-height: 0; }
+  .jt > div:has(> h2) { padding-top: 84px; }
+  .jt > div:has(> [aria-label="Breadcrumb"]) { padding: 12px; flex-wrap: wrap; gap: 8px; }
+  .jt [aria-label="Breadcrumb"] { min-height: 44px; }
+  .jt [aria-label="Breadcrumb"] + div { margin-left: auto; }
+  .jt [aria-label="Breadcrumb"] + div > button { min-height: 44px; padding-inline: 12px; }
+  .jt .jt-hint { top: 112px; }
+  .jt .jt-story { --story-bottom: 88px; width: auto; max-height: 52svh; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; padding-top: 12px; }
+  .jt .jt-story::before { display: none; }
+  .jt .jt-story-title { font-size: clamp(25px, 6.5vw, 36px); }
+  .jt .jt-story > .mt-4 { margin-top: 8px; }
+  .jt [aria-label="Journey timeline"] { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .jt [aria-label="Journey timeline"] > div { touch-action: pan-x; }
+  .jt-mobile-floors, .jt-mobile-years { bottom: 92px; }
+}
+@media (max-height: 500px) and (max-width: 900px) {
+  .jt-mobile-floors, .jt-mobile-years { gap: 4px; bottom: 76px; max-height: 52svh; overflow-y: auto; touch-action: pan-y; }
+  .jt-mobile-floors > button, .jt-mobile-years > button { padding-block: 8px; }
+  .jt > div:has(> h2) { padding-top: 64px; }
+  .jt > div:has(> h2) h2 { font-size: 24px; max-width: 65%; }
+}
+@media (max-width: 900px) {
+  body:has(.jt[data-locked="true"]) header { visibility: hidden; pointer-events: none; }
+}
+@media (max-width: 900px) {
+  .jt-mobile-story-shade { height: calc(70svh + 80px); background: linear-gradient(to top, rgba(255,255,255,.98) 0%, rgba(255,255,255,.95) 75%, transparent 100%); }
+}
+/* Controls stay usable on touch screens, including tablets and landscape phones. */
+@media (pointer: coarse) {
+  :is(header nav, footer) a { min-height: 44px; display: inline-flex; align-items: center; }
+  :is(.job-pagination, .product-dashboard-preview figcaption, .dashboard-lightbox-toolbar, [aria-label="Filter stories by topic"]) button { min-height: 44px; }
+  .job-results-summary button { min-height: 44px; }
+}
+@media (max-width: 600px) {
+  .dashboard-lightbox-toolbar { gap: 12px; padding-inline: 12px; }
+  .dashboard-lightbox-toolbar button { flex-shrink: 0; }
+  #career-application { scroll-margin-top: 96px; }
+}
+.back-to-top { bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+/* Compact shared footer: phone link groups expand only when needed. */
+.site-footer .footer-links a { min-height: 30px; display: inline-flex; align-items: center; padding-block: 3px; }
+.footer-mobile summary { list-style: none; }
+.footer-mobile summary::-webkit-details-marker { display: none; }
+.footer-mobile details[open] .footer-toggle { transform: rotate(45deg); }
+.footer-toggle { transition: transform .2s; }
+@media (max-width: 639px) {
+  .site-footer .footer-bottom > .brand-logo > span { height: 38px; }
+  .site-footer .footer-bottom > span { width: 100%; font-size: 11px; line-height: 1.6; }
+  .site-footer .footer-bottom > div { gap: 0; }
+}
+.site-footer .footer-bottom { padding-inline-end: max(84px, 4vw); }

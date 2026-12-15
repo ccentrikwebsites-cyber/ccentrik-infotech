@@ -4,19 +4,27 @@ import { footerCols } from "@/lib/data";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-black/5 bg-white/70 backdrop-blur">
-      <div className="site-container grid gap-8 py-14 sm:grid-cols-2 lg:grid-cols-5">
+    <footer className="site-footer border-t border-black/5 bg-white/70 backdrop-blur">
+      <div className="site-container footer-links hidden gap-6 py-8 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
         {footerCols.map((c) => (
           <div key={c.title}>
-            <h4 className="mb-4 text-sm font-medium">{c.title}</h4>
-            <ul className="space-y-2">
+            <h4 className="mb-2 text-sm font-semibold">{c.title}</h4>
+            <ul>
               {c.links.map((l) => <li key={l.t}><Link href={l.h} className="text-sm leading-6 text-copy hover:text-brand">{l.t}</Link></li>)}
             </ul>
           </div>
         ))}
       </div>
+      <div className="site-container footer-mobile py-3 sm:hidden">
+        {footerCols.map((c) => <details key={c.title} className="border-b border-black/5 last:border-0">
+          <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 text-sm font-semibold">
+            {c.title}<span className="footer-toggle text-lg font-normal text-brand" aria-hidden>+</span>
+          </summary>
+          <ul className="pb-3">{c.links.map((l) => <li key={l.t}><Link href={l.h} className="flex min-h-11 items-center py-1.5 text-sm leading-5 text-copy hover:text-brand">{l.t}</Link></li>)}</ul>
+        </details>)}
+      </div>
       <div className="border-t border-black/5">
-        <div className="site-container flex flex-wrap items-center justify-between gap-6 py-6 text-xs text-copy">
+        <div className="site-container footer-bottom flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 text-xs text-copy">
           <Logo />
           <div className="flex items-center gap-2 text-brand">
             <a href="https://www.linkedin.com/company/ccentrikinfotech/" target="_blank" rel="noreferrer" aria-label="Ccentrik on LinkedIn" title="LinkedIn" className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:text-brand-dark">

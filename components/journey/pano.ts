@@ -190,13 +190,14 @@ export class Pano {
 
   private onDown = (e: PointerEvent) => {
     if (this.locked || (e.pointerType === "mouse" && e.button !== 0)) return;
+    this.canvas.setPointerCapture(e.pointerId);
     this.drag = { x: e.clientX, y: e.clientY, yaw: this.yaw, polar: this.polar };
     this.lastInput = performance.now();
     this.canvas.style.cursor = "grabbing";
   };
 
   private onMove = (e: PointerEvent) => {
-    if (!this.drag) return;
+    if (!this.drag || this.locked) return;
     const k = ((this.camera.fov * Math.PI) / 180) / this.canvas.clientHeight; // drag follows the finger
     this.yaw = this.drag.yaw - (e.clientX - this.drag.x) * k;
     this.polar = this.drag.polar - (e.clientY - this.drag.y) * k;

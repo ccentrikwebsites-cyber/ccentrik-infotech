@@ -76,7 +76,7 @@ export default function Header() {
         <aside ref={menu} id="site-menu" role="dialog" aria-modal={open || undefined} aria-label="Site navigation" inert={!open} className={`absolute left-0 top-0 h-full w-full max-w-sm overflow-y-auto bg-white p-8 shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="mb-10 flex items-center justify-between">
             <Logo />
-            <button aria-label="Close menu" onClick={() => setOpen(false)} className="grid h-10 w-10 place-items-center rounded-full bg-mist text-xl hover:bg-brand hover:text-white">×</button>
+            <button aria-label="Close menu" onClick={() => setOpen(false)} className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-mist text-xl hover:bg-brand hover:text-white">×</button>
           </div>
           <ul className="space-y-1">
             {nav.map((n) => (

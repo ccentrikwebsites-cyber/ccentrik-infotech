@@ -135,7 +135,7 @@ export default function JourneyTower() {
     if (Math.abs(top) > 0.5) window.scrollTo({ top: window.scrollY + top, behavior: "instant" });
   }, []);
   useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 901px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
+    const desktop = window.matchMedia("(min-width: 0px)");
     let inputAt = -Infinity; // only a real scroll locks, so menu / anchor jumps can pass through
     let prev = sectionRef.current!.getBoundingClientRect().top;
     const lock = () => {
@@ -167,7 +167,7 @@ export default function JourneyTower() {
       const crossed = prev * top < 0;
       prev = top;
       if (holding.current) return;
-      if (!armed.current) { if (!near) armed.current = true; return; }
+      if (!armed.current) { if (Math.abs(top) > window.innerHeight * 0.9) armed.current = true; return; }
       if ((near || crossed) && performance.now() - inputAt < 1500) lock();
     };
     // back-to-top button: let go of the page and don't grab it on the way past
@@ -213,9 +213,10 @@ export default function JourneyTower() {
   const leave = useCallback((dir: "up" | "down") => {
     const el = sectionRef.current!;
     holding.current = false;
+    armed.current = false;
     document.documentElement.style.overflow = "";
     setLocked(false);
-    (dir === "down" ? el.nextElementSibling : el.previousElementSibling)?.scrollIntoView({ block: dir === "down" ? "start" : "end" });
+    window.scrollTo({ top: dir === "down" ? window.scrollY + el.getBoundingClientRect().bottom : window.scrollY + el.getBoundingClientRect().top - window.innerHeight, behavior: "instant" });
   }, []);
 
   const back = useCallback(() => {
@@ -299,11 +300,11 @@ export default function JourneyTower() {
   );
 
   return (
-    <section ref={sectionRef} id="journey" aria-label="Our journey" className={`jt relative h-svh min-h-[34rem] overflow-hidden bg-ink text-white select-none`}>
+    <section ref={sectionRef} id="journey" data-locked={locked} aria-label="Our journey" className={`jt relative h-svh min-h-[34rem] overflow-hidden bg-ink text-white select-none`}>
       {/* ── 360 canvas ── */}
       <canvas
         ref={canvasRef}
-        className={`absolute inset-0 h-full w-full ${locked ? "touch-none" : "touch-pan-y"} cursor-grab transition-[opacity,filter] duration-500 ${inPano ? "opacity-100" : "opacity-0 pointer-events-none"} ${soon ? "blur-[6px] brightness-[.5]" : ""}`}
+        className={`absolute inset-0 h-full w-full touch-none cursor-grab transition-[opacity,filter] duration-500 ${inPano ? "opacity-100" : "opacity-0 pointer-events-none"} ${soon ? "blur-[6px] brightness-[.5]" : ""}`}
       />
 
       {/* ── tower video, cover-fitted so floor hotspots stay glued to the building ── */}
@@ -333,7 +334,7 @@ export default function JourneyTower() {
             <div className="absolute left-[88.9%] top-[80.4%] h-[5.8%] w-[3.4%] rounded-full backdrop-blur-xl" />
 
             {introDone && !zoomAct && ACTS.map((a) => (
-              <div key={a.id} className="jt-in jt-act pointer-events-none absolute inset-0 z-[2]">
+              <div key={a.id} className="jt-in jt-act pointer-events-none absolute inset-0 z-[2] hidden min-[901px]:block">
                 <button
                   onClick={() => goHall(a.id)}
                   aria-label={`${a.name}, ${range(a.id)}`}
@@ -381,6 +382,14 @@ export default function JourneyTower() {
         </button>
       )}
 
+      {!inPano && introDone && !zoomAct && (
+        <div className="jt-mobile-floors absolute inset-x-4 bottom-24 z-20 grid gap-2 min-[901px]:hidden" aria-label="Choose a journey floor">
+          {ACTS.map((a) => <button key={a.id} onClick={() => goHall(a.id)} className="flex items-center justify-between rounded-2xl bg-white/95 px-5 py-3 text-left text-ink shadow-lg">
+            <span className="font-semibold">{a.name}</span><span className="text-xs text-copy">{range(a.id)} →</span>
+          </button>)}
+        </div>
+      )}
+
       {!inPano && <div className="absolute right-5 top-5 z-30 flex gap-2 sm:right-10">{exits}</div>}
 
       {/* ── 360 hotspots ── */}
@@ -392,7 +401,7 @@ export default function JourneyTower() {
               key={`door-${d.year}`}
               data-spot data-edge="1" data-s={d.s} data-t={d.t} data-state="off"
               onClick={() => goYear(d.year, d)}
-              className="group pointer-events-auto absolute left-0 top-0 transition-opacity duration-200 data-[state=off]:pointer-events-none data-[state=off]:opacity-0"
+              className="group pointer-events-auto absolute left-0 top-0 hidden min-[901px]:block transition-opacity duration-200 data-[state=off]:pointer-events-none data-[state=off]:opacity-0"
             >
               <span className="block px-5 py-3 text-left transition duration-300 group-hover:-translate-y-1 rounded-3xl bg-[linear-gradient(160deg,#fff,#f6faff)] text-ink shadow-[0_20px_60px_rgba(10,108,216,.28)] ring-1 ring-black/5">
                 <span className="hero-title block text-2xl font-semibold leading-none text-brand">{d.year}</span>
@@ -431,6 +440,13 @@ export default function JourneyTower() {
         })}
       </div>
 
+      {scene.kind === "hall" && !veil && <div className="jt-mobile-years absolute inset-x-4 bottom-24 z-20 grid gap-2 min-[901px]:hidden" aria-label="Choose a journey year">
+        <p className="text-sm font-semibold text-white [text-shadow:0_1px_8px_black]">{act!.name} · Choose a year</p>
+        {YEARS.filter((y) => y.act === actId).map((y) => <button key={y.year} onClick={() => goYear(y.year)} className="flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 text-left text-ink shadow-lg">
+          <span className="font-semibold text-brand">{y.year}</span><span className="text-sm">{y.title}</span>
+        </button>)}
+      </div>}
+
       {/* ── top bar ── */}
       {inPano && (
         <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-3 bg-gradient-to-b from-ink/85 to-transparent px-5 pb-12 pt-5 sm:px-10">
@@ -457,6 +473,7 @@ export default function JourneyTower() {
       )}
 
       {/* ── year plaque ── */}
+      {year && <div aria-hidden className="jt-mobile-story-shade pointer-events-none absolute inset-x-0 bottom-0 z-10 min-[901px]:hidden" />}
       {year && (
         <article key={year.year} className="jt-story jt-in absolute z-20 text-ink">
           <p className="jt-story-year font-semibold text-brand">{year.year}</p>

@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   ...pageMetadata("/"),
   metadataBase: new URL(siteUrl),
   applicationName: "Ccentrik",
+  icons: { icon: "/ccentrik-leaf-logo.png", apple: "/ccentrik-leaf-logo.png" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
 };
 

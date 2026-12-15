@@ -20,6 +20,43 @@ export default function HeroAsk() {
   msgsRef.current = msgs;
   const busyRef = useRef(false);
   const [talking, setTalking] = useState(false);
+  const dialog = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!show) return;
+    const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = "hidden";
+    const viewport = window.visualViewport;
+    const resize = () => {
+      if (!dialog.current) return;
+      dialog.current.style.height = `${viewport?.height ?? window.innerHeight}px`;
+      dialog.current.style.top = `${viewport?.offsetTop ?? 0}px`;
+    };
+    resize();
+    viewport?.addEventListener("resize", resize);
+    viewport?.addEventListener("scroll", resize);
+    window.addEventListener("resize", resize);
+    const focusable = () => Array.from(dialog.current?.querySelectorAll<HTMLElement>('button:not([disabled]), textarea') ?? []);
+    if (window.matchMedia("(pointer: fine)").matches) dialog.current?.querySelector("textarea")?.focus();
+    else focusable()[0]?.focus({ preventScroll: true });
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setClosing(false); setShow(false); }
+      if (event.key !== "Tab") return;
+      const items = focusable(), first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      viewport?.removeEventListener("resize", resize);
+      viewport?.removeEventListener("scroll", resize);
+      window.removeEventListener("resize", resize);
+      window.removeEventListener("keydown", onKey);
+      previousFocus?.focus({ preventScroll: true });
+    };
+  }, [show]);
 
   // Aayra "speaks" for a moment, scaled to the reply length, whenever a new answer arrives
   useEffect(() => {
@@ -97,7 +134,7 @@ export default function HeroAsk() {
       </div>
 
       {show && createPortal(
-        <div style={{ transformOrigin: "50% 60%" }}
+        <div ref={dialog} role="dialog" aria-modal="true" aria-label="Chat with Aayra" style={{ transformOrigin: "50% 60%" }}
           className={`fixed inset-0 z-[100] flex flex-col overflow-hidden bg-white/20 text-left backdrop-blur-2xl backdrop-saturate-150 ${closing ? "chat-burst" : "chat-bloom"}`}>
           <div className="chat-ambient" aria-hidden>
             <div className="chat-aurora" />
@@ -105,14 +142,14 @@ export default function HeroAsk() {
             <div className="chat-orb" style={{ left: "45%", width: "12rem", height: "12rem", animationDelay: "6s" }} />
             <div className="chat-orb" style={{ left: "75%", width: "8rem", height: "8rem", animationDelay: "11s" }} />
           </div>
-          <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col overflow-hidden p-3 sm:p-6">
+          <div className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col overflow-hidden p-3 sm:p-6">
             <div className="flex items-center justify-between rounded-t-2xl border border-white/40 bg-white/30 px-5 py-3 text-ink backdrop-blur-xl">
               <span className="text-sm font-semibold">Aayra<span className="block text-xs font-normal text-copy">Ccentrik Assistant</span></span>
-              <button type="button" onClick={close} aria-label="Close chat" className="grid h-8 w-8 place-items-center rounded-full bg-white/50 text-xl leading-none hover:bg-white/80">×</button>
+              <button type="button" onClick={close} aria-label="Close chat" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/50 text-xl leading-none hover:bg-white/80">×</button>
             </div>
             <div className="flex justify-center border-x border-white/40 bg-white/10 pt-4">
               {/* sized by viewport height too, so messages keep room on short screens */}
-              <AayraAvatar state={mood} className="h-[min(36vh,70vw,18rem)] w-[min(36vh,70vw,18rem)] shadow-xl ring-4 ring-white" />
+              <AayraAvatar state={mood} className="chat-avatar shrink-0 shadow-xl ring-4 ring-white" />
             </div>
             <div className="min-h-0 flex-1 space-y-3 overflow-y-auto border-x border-white/40 bg-white/10 p-5 text-sm">
               {msgs.map((m, i) => (
@@ -124,7 +161,7 @@ export default function HeroAsk() {
               <div ref={end} />
             </div>
             <div className="flex gap-2 rounded-b-2xl border border-white/40 bg-white/30 p-3 backdrop-blur-xl">
-              <textarea rows={1} maxLength={500} autoFocus {...keys(reply, setReply, () => ask(reply, true))} placeholder="Type your question…"
+              <textarea aria-label="Your message to Aayra" rows={1} maxLength={500} {...keys(reply, setReply, () => ask(reply, true))} placeholder="Type your question…"
                 className="flex-1 resize-none rounded-xl border border-white/50 bg-white/60 px-4 py-2.5 text-sm outline-none placeholder:text-copy focus:border-brand" />
               <button type="button" onClick={() => ask(reply, true)} disabled={busy || !reply.trim()}
                 className="rounded-xl bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50">Send</button>
