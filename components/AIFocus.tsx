@@ -2,6 +2,7 @@
 import { aiCardImages, uniqueImage } from "@/lib/editorial-images";
 import { useRef } from "react";
 import { useManualRail } from "@/lib/useManualRail";
+import { usePinnedPhotoRail } from "@/lib/usePinnedPhotoRail";
 import Link from "next/link";
 import Img from "./Img";
 import PhotoRailControls from "./PhotoRailControls";
@@ -26,14 +27,14 @@ const photos = [
   ["ai-adoption", "Illustrative hands-on enterprise software training workshop"],
 ];
 
-// Browse cards manually without holding the page scroll.
+// Desktop pins the section while page scrolling advances the card row.
 export default function AIFocus() {
+  const section = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLDivElement>(null);
   useManualRail(view);
-
-
+  usePinnedPhotoRail(section, view);
   return (
-    <div id="ai" className="content-rail manual-photo-rail photo-rail photo-rail-dark relative">
+    <div ref={section} id="ai" className="content-rail pinned-photo-rail manual-photo-rail photo-rail photo-rail-dark relative">
       <section className="rail-stage isolate flex flex-col justify-center overflow-hidden pt-6">
         <video
           className="pointer-events-none absolute inset-0 -z-20 h-full w-full scale-105 object-cover blur-[2px] will-change-transform"

@@ -1,20 +1,21 @@
 "use client";
 import { useRef } from "react";
 import { useManualRail } from "@/lib/useManualRail";
+import { usePinnedPhotoRail } from "@/lib/usePinnedPhotoRail";
 import Link from "next/link";
 import Img from "./Img";
 import PhotoRailControls from "./PhotoRailControls";
 import { industryCardImages, uniqueImage } from "@/lib/editorial-images";
 import { industries } from "@/lib/content";
 
-// Browse cards manually without holding the page scroll.
+// Match the AI section's pinned desktop scroll and mobile swipe behavior.
 export default function IndustriesStrip() {
+  const section = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLDivElement>(null);
   useManualRail(view);
-
-
+  usePinnedPhotoRail(section, view);
   return (
-    <div className="content-rail manual-photo-rail photo-rail relative">
+    <div ref={section} className="content-rail pinned-photo-rail manual-photo-rail photo-rail relative">
       <section className="rail-stage flex flex-col justify-center overflow-hidden pt-16 sm:pt-20">
         <div className="site-container">
           <h2 className="hero-title text-3xl font-semibold sm:text-5xl">Expertise Across Industries</h2>

@@ -26,6 +26,11 @@ export default function PhotoRailControls({ label }: { label: string }) {
     if (!rail || !view || !track || !card) return;
     const step = card.offsetWidth + parseFloat(getComputedStyle(track).gap || "20");
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    if (rail.dataset.scrollPinned === "true") {
+      const next = Math.max(0, Math.min(view.scrollWidth - view.clientWidth, view.scrollLeft + direction * step));
+      window.scrollTo({ top: window.scrollY + rail.getBoundingClientRect().top + next, behavior });
+      return;
+    }
     view.scrollBy({ left: direction * step, behavior });
   };
   return <div className="photo-rail-controls site-container" ref={ref}>

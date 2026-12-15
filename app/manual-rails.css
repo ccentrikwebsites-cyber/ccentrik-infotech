@@ -8,6 +8,22 @@
 }
 .manual-photo-rail .rail-item,
 .manual-photo-rail .rail-card { scroll-snap-align: start; }
+/* Keep pinned rail headings in place until the last card arrives. */
+.pinned-photo-rail[data-scroll-pinned="true"] .rail-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-block: 88px 16px;
+}
+.pinned-photo-rail[data-scroll-pinned="true"] .rail-view {
+  overflow-x: hidden;
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+.pinned-photo-rail[data-scroll-pinned="true"] .photo-card {
+  height: max(140px, min(550px, calc(100svh - 310px)));
+  min-height: 0;
+}
 .product-manual-all .product-card-list {
   display: grid;
   grid-auto-flow: column;
@@ -24,14 +40,18 @@
 .product-manual-all .product-manual-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 12px; }
 .product-manual-all .product-manual-controls > p { font-size: 12px; line-height: 1.6; color: var(--color-copy); }
 .product-manual-all .product-manual-controls button { width: 44px; height: 44px; }
-.clients-section .manual-client-rail { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; mask-image: none; -webkit-mask-image: none; }
+.clients-section .manual-client-rail { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: none; mask-image: none; -webkit-mask-image: none; }
 .manual-client-rail .belt-track { animation: none; padding-inline: max(24px, calc((100vw - 1280px) / 2)); }
-.manual-client-rail [aria-hidden="true"] { display: none; }
+.manual-client-rail .belt-track > [aria-hidden="true"] { display: flex; }
 .manual-client-rail .belt-card { scroll-snap-align: start; }
 :is(.manual-photo-rail .rail-view, .product-manual-all .product-card-list, .manual-client-rail, .ins-row) { scrollbar-width: none; cursor: grab; }
 :is(.manual-photo-rail .rail-view, .product-manual-all .product-card-list, .manual-client-rail, .ins-row)::-webkit-scrollbar { display: none; }
 .manual-scroll-rail.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
 .manual-scroll-rail.is-dragging a { cursor: grabbing; }
+@media (prefers-reduced-motion: reduce) {
+  .manual-client-rail .belt-track > [aria-hidden="true"] { display: none; }
+  .clients-section .manual-client-rail { scroll-snap-type: x proximity; }
+}
 @media (max-width: 767px) {
   .product-manual-all .showcase-card { grid-template-columns: minmax(0, 1fr); }
   .manual-photo-rail .rail-view { scroll-padding-inline: 20px; }
