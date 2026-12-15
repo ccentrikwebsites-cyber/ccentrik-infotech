@@ -40,8 +40,8 @@ export default function CompanyOverview() {
       <div className="company-overview-grid">
         {items.map((item, i) => <article className="company-overview-item" key={item.href}>
           <Img className="company-overview-photo" src={[
-            "/img/pages/architecture.webp", "/img/premium/cloud-infrastructure.webp", "/img/premium/people-collaboration.webp", "/img/premium/ai-human.webp"
-          ][i]} alt={["Contemporary enterprise architecture", "Connected enterprise infrastructure", "Illustrative collaboration between consultants", "Technology consultant exploring new ideas"][i]} />
+            "/img/unique/overview-business.webp", "/img/unique/overview-services.webp", "/img/unique/overview-team.webp", "/img/unique/overview-careers.webp"
+          ][i]} alt={["Contemporary enterprise architecture", "Connected enterprise infrastructure", "Illustrative collaboration between consultants", "Illustrative mentoring conversation between technology consultants"][i]} />
           <h3>{item.title}</h3>
           <p>{item.text}</p>
           <Link href={item.href}>{item.label}</Link>

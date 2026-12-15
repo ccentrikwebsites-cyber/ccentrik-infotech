@@ -46,13 +46,13 @@ export const footerCols = [
     { t: "AMS", h: "/services/ams" }, { t: "T&M / Staff Augmentation", h: "/services/tm-staff-augmentation" },
     { t: "System Integrations", h: "/services/system-integrations" }, { t: "Digital Transformation", h: "/services/business-digital-transformation" } ] },
   { title: "Products", links: [
-    { t: "Sales CRM", h: "/products/sales-crm" }, { t: "Velo", h: "/products/recruitment-hr" }, { t: "ITSM", h: "/products/itsm" } ] },
+    { t: "Sellora", h: "/products/sales-crm" }, { t: "Velo", h: "/products/recruitment-hr" }, { t: "Resolved", h: "/products/itsm" } ] },
   { title: "Company", links: [
     { t: "Who We Are", h: "/about-us" }, { t: "Our Team", h: "/our-team" }, { t: "Careers", h: "/careers" }, { t: "Industries We Serve", h: "/industries-we-serve" },
     { t: "Sustainability", h: "/sustainability" }, { t: "Insights", h: "/insights" }, { t: "Contact Us", h: "/contact-us" } ] },
   { title: "Sustainability", links: [
     { t: "People", h: "/people" }, { t: "Planet", h: "/planet" }, { t: "Product", h: "/product" } ] },
   { title: "Reach Us", links: [
-    { t: "reachus@ccentrik.com", h: "mailto:reachus@ccentrik.com" }, { t: "C2, Block C, Sector 1", h: "/contact-us" },
-    { t: "Noida, Uttar Pradesh 201301", h: "/contact-us" }, { t: "Mon–Fri, 9:30 AM – 6:30 PM", h: "/contact-us" } ] },
+    { t: "reachus@ccentrik.com", h: "mailto:reachus@ccentrik.com" }, { t: "G-18, Chotpur Colony, G Block", h: "/contact-us" },
+    { t: "Sector 63, Noida, Uttar Pradesh 201309", h: "/contact-us" }, { t: "Mon–Fri, 9:30 AM – 6:30 PM", h: "/contact-us" } ] },
 ];

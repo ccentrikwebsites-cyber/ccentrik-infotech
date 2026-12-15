@@ -1,3 +1,6 @@
+import { storyImages, uniqueImage } from "@/lib/editorial-images";
+import { pageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -10,8 +13,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }));
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
-  const p = posts.find((x) => x.slug === slug);
-  return { title: `${p?.title ?? "Insight"} – Ccentrik` };
+  return pageMetadata(`/insights/${slug}`);
 }
 
 export default async function Page({ params }: P) {
@@ -19,8 +21,8 @@ export default async function Page({ params }: P) {
   const p = posts.find((x) => x.slug === slug);
   if (!p) notFound();
   return (
-    <PageShell>
-      <PageHero eyebrow={`${p.tag} · ${p.date}`} title={p.title} img={p.img} />
+    <PageShell><StructuredData path={`/insights/${slug}`} />
+      <PageHero eyebrow={`${p.tag} · ${p.date}`} title={p.title} img={uniqueImage(`article-${storyImages[p.slug]}`)} imgAlt={`Illustrative editorial scene for ${p.title}`} />
       <Section>
         <div className="article-layout"><aside className="article-aside"><p>Ccentrik perspectives</p><p className="mt-3">{p.date}</p><p className="mt-3">{p.tag}</p></aside><article className="article-body"><p className="!text-xl !text-copy">{p.summary}</p>
           {(insightArticles[p.slug] ?? []).map(section => <section key={section.title}><h2>{section.title}</h2>{section.paragraphs.map(t => <p className="mb-5 text-[16px] text-copy" key={t}>{t}</p>)}</section>)}

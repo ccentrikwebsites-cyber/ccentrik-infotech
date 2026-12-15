@@ -40,15 +40,15 @@ export const industries = [
     challenges: ["Large-scale operations", "Asset management", "Resource planning"],
     services: ["Staff Augmentation", "AMS", "ABAP BTP Development", "Fiori Solutions"],
     impact: ["Specialized SAP talent for AMS", "Workflow automation with ABAP on BTP", "Real-time monitoring via custom Fiori dashboards"] },
-  { name: "Chemicals & Agriculture", img: "/img/premium/responsible-growth.webp",
+  { name: "Chemicals & Agriculture", img: "/img/unique/industry-chemicals.webp",
     challenges: ["Regulatory compliance", "Production quality", "Supply chain visibility"],
     services: ["S/4HANA Upgrades", "SAP Integration", "AMS", "Fiori for Sales Teams"],
     impact: ["Upgrade to SAP S/4HANA 2022", "Third-party integration using BTP", "AMS-driven process optimization"] },
-  { name: "Real Estate & Infrastructure", img: "/img/pages/architecture.webp",
+  { name: "Real Estate & Infrastructure", img: "/img/unique/industry-real-estate.webp",
     challenges: ["Project cost control", "Property management", "Compliance reporting"],
     services: ["SAP REFX Implementation", "ABAP BTP Development", "AMS", "Upgrades & Migrations"],
     impact: ["Finance and logistics automation with REFX", "Property portfolio dashboards on ABAP on BTP", "AMS for high uptime"] },
-  { name: "Manufacturing", img: "/img/premium/intelligent-manufacturing.webp",
+  { name: "Manufacturing", img: "/img/pages/manufacturing.webp",
     challenges: ["Complex supply chains", "Production inefficiencies", "High operational costs"],
     services: ["S/4HANA Implementation", "SAP Fiori Development", "AMS Support", "Value Harvesting"],
     impact: ["S/4HANA for streamlined operations", "Custom Fiori apps for shop-floor data capture", "Automated finance and logistics processes"] },
@@ -70,9 +70,9 @@ export const posts = [
 ];
 
 export const pillars = [
-  { slug: "people", title: "People", sub: "Dental Check-Up Camp", img: "/img/pages/team.webp", text: "We organise dental check-up camps and community well-being drives, because healthy people build healthy businesses." },
-  { slug: "planet", title: "Planet", sub: "Growing a Greener Tomorrow", img: "/img/premium/responsible-growth.webp", text: "We support the government's Vriksharopan tree-plantation drive to help grow a greener tomorrow." },
-  { slug: "product", title: "Product", sub: "SAP on Cloud for Sustainability", img: "/img/premium/cloud-infrastructure.webp", text: "Cloud adoption and paperless workflows can help teams use resources more carefully and reduce avoidable work." },
+  { slug: "people", title: "People", sub: "Dental Check-Up Camp", img: "/img/dental/dental-banner.webp", text: "We organise dental check-up camps and community well-being drives, because healthy people build healthy businesses." },
+  { slug: "planet", title: "Planet", sub: "Growing a Greener Tomorrow", img: "/img/pages/planet.webp", text: "We support the government's Vriksharopan tree-plantation drive to help grow a greener tomorrow." },
+  { slug: "product", title: "Product", sub: "SAP on Cloud for Sustainability", img: "/img/unique/product-sustainability.webp", text: "Cloud adoption and paperless workflows can help teams use resources more carefully and reduce avoidable work." },
 ];
 
 export const values = [
@@ -84,11 +84,21 @@ export const values = [
   ["Excellence", "Service that meets the highest expectations."],
 ];
 
-export const timeline = [
-  ["2020", "Ccentrik was founded during the COVID-19 period, building a foundation of resilience and adaptability."],
-  ["2021", "Workforce expansion and stronger capabilities."],
-  ["2022", "Client base and regional reach grew."],
-  ["2023", "Return-to-office culture with focus on team building and professional development."],
-  ["2024", "Specialization in niche SAP practices."],
-  ["2025", "A new chapter focused on international opportunities and a wider global presence."],
+export const companyJourney = [
+  { act: "Act I: IDEAS", years: [
+    { year: "2020", title: "Launch", text: "Ccentrik started its journey in the middle of a global crisis. A strong foundation and the ability to adapt set the direction for everything that followed." },
+    { year: "2021", title: "Cross Borders", text: "Ccentrik stepped into the global market, taking SAP expertise beyond borders. The team grew and capabilities strengthened to serve clients across geographies." },
+  ] },
+  { act: "Act II: ACTION", years: [
+    { year: "2022", title: "Grow", text: "The client base expanded steadily. Reliable delivery and innovative solutions made Ccentrik a trusted technology partner for businesses." },
+    { year: "2023", title: "Strengthen", text: "A return to the office brought a sharper focus on building a high-performing team. Ongoing training and successful project delivery established Ccentrik as a leading name in SAP solutions." },
+    { year: "2024", title: "Specialize", text: "Niche skills and dedicated SAP practices took shape, giving clients focused expertise matched to evolving needs." },
+  ] },
+  { act: "Act III: OUTCOME", years: [
+    { year: "2025", title: "Go Global", text: "The first international office opened in the United States, marking a move into a larger marketplace and a stronger global presence." },
+    { year: "2026", title: "Innovate", text: "SAP Business AI moved from concept to real business use. Joule, SAP BTP and Agentic AI became central to Ccentrik's work, helping enterprises automate processes, get faster insights and make smarter decisions across SAP landscapes." },
+    { year: "2027", title: "Lead", text: "Ccentrik builds on SAP AI, Joule and global delivery to help enterprises become intelligent, resilient and sustainable." },
+  ] },
 ];
+
+export const timeline = companyJourney.flatMap(({ years }) => years.map(({ year, text }) => [year, text]));

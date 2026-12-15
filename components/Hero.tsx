@@ -32,7 +32,7 @@ export default function Hero() {
         </div>
         </div>
 
-        <div className="hero-enter hero-enter-3 relative mx-auto mt-24 max-w-2xl">
+        <div className="hero-ask hero-enter hero-enter-3 relative mx-auto mt-8 max-w-2xl pt-16">
           <HeroAsk />
         </div>
       </div>

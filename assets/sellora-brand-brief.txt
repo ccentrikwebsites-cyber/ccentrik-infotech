@@ -1,0 +1,33 @@
+Sellora
+Pitch. Connect. Convert.
+
+Minimalist vector identity: two connected blue strokes form an S.
+Logo: public/sellora-logo.svg
+Mark: public/sellora-mark.svg
+Palette: cobalt #0A6CD8, navy #123C76, sky #70B8ED, ice #EDF5FF, white.
+
+Website banner content is live HTML beside each illustration so it stays readable on mobile.
+Pitch: Every lead. A better beginning.
+Leads, contacts, enquiry history and clear ownership.
+Connect: The right follow-up. At the right time.
+Calls, activity, follow-up reminders, email and calendar connections.
+Convert: From a promising lead to a closed deal.
+Visual pipeline, quotes, proposals, reports and forecasting.
+
+Illustration generation: built-in image_gen, three separate assets.
+Final images optimized to WebP using sharp.
+public/img/products/sellora-pitch-banner.webp
+public/img/products/sellora-connect-banner.webp
+public/img/products/sellora-convert-banner.webp
+Final detailed prompts: assets/sellora-image-prompts.json
+
+Finished shareable banners with logo and content:
+public/img/products/sellora-pitch-campaign.png
+public/img/products/sellora-connect-campaign.png
+public/img/products/sellora-convert-campaign.png
+Campaign export prompts: assets/sellora-campaign-prompts.json
+Transparent raster logo: public/img/products/sellora-logo.png
+
+Route: /products/sales-crm (existing URL retained).
+CRM-specific page: components/SelloraProductPage.tsx
+Reusable full and compact banner compositions: components/SelloraBanners.tsx

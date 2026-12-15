@@ -45,8 +45,54 @@
   font-weight: 600;
 }
 .products-page .button-secondary { color: var(--products-heading); }
+.products-page #product-range > .site-section { background: #fff; }
+.products-page .product-campaign-pair .velo-campaign-copy h3 { color: #123c76; }
+.products-page .product-campaign-pair .velo-campaign-copy > p { color: #426387; }
+.products-page .product-campaign-pair .velo-campaign-label { color: #0a6cd8; }
 
 /* Keep the same type hierarchy in the reversed, photographic closing section. */
 .products-page .site-cta .section-title { color: #fff; }
 .products-page .site-cta .section-eyebrow,
 .products-page .site-cta-content > div > p:last-child { color: #e8edf3; }
+
+/* Reserve room for navigation; let artwork size to the card width, not viewport height. */
+.products-page #product-range > .site-section {
+  padding-block: clamp(20px, 3.5svh, 40px);
+  scroll-margin-top: 96px;
+}
+.products-page .velo-campaign-heading { gap: 24px; margin-bottom: clamp(16px, 2.5svh, 26px); }
+.products-page .velo-campaign-heading .section-title { margin-top: 0; font-size: clamp(30px, 4.8svh, 40px); flex-shrink: 0; }
+.products-page .velo-campaign-heading > p { max-width: 540px; font-size: 14px; line-height: 1.5; }
+.products-page .velo-campaign-card { height: auto; }
+.products-page .velo-campaign-copy { flex-shrink: 0; padding: clamp(22px, 3svh, 34px) clamp(24px, 3vw, 40px) 0; }
+.products-page .velo-campaign-label { margin-bottom: 10px; font-size: 12px; }
+.products-page .velo-campaign-copy h3 { font-size: clamp(26px, 4.3svh, 38px); line-height: 1.14; }
+.products-page .velo-campaign-copy > p:last-of-type { min-height: 0; max-width: 440px; margin-top: 12px; font-size: 14px; line-height: 1.6; }
+.products-page .velo-campaign-copy > a { margin-top: 18px; min-height: 44px; padding-block: 10px; font-size: 13px; }
+.products-page .velo-campaign-art {
+  flex: none;
+  min-height: 0;
+  height: auto;
+  object-fit: contain;
+  object-position: center bottom;
+  padding-top: 12px;
+}
+@media (max-width: 900px) {
+  .products-page .velo-campaign-grid { grid-template-columns: 1fr; gap: 18px; }
+  .products-page .velo-campaign-card { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; height: auto; }
+  .products-page .velo-campaign-copy { padding: 24px; }
+  .products-page .velo-campaign-copy h3 { font-size: 28px; }
+  .products-page .velo-campaign-art { height: auto; padding: 0; align-self: end; }
+}
+@media (max-width: 600px) {
+  .products-page .velo-campaign-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .products-page .velo-campaign-heading .section-title { font-size: 32px; }
+  .products-page .velo-campaign-card { display: flex; height: auto; }
+  .products-page .velo-campaign-copy { padding: 24px 24px 0; }
+  .products-page .velo-campaign-copy h3 { font-size: clamp(26px, 7vw, 32px); }
+  .products-page .velo-campaign-art { padding-top: 12px; }
+}
+@media (min-width: 901px) and (max-height: 600px) {
+  .products-page .velo-campaign-card { height: auto; }
+  .products-page .velo-campaign-copy h3 { font-size: 26px; }
+}

@@ -36,10 +36,9 @@ export function Section({ title, sub, children, tint = false }: { title?: string
   );
 }
 
-export function CTA({ title = "Let's build your next move.", text = "Tell us what your team needs. We'll help you find the right way forward.", image = "/img/premium/connected-progress.webp" }: { title?: string; text?: string; image?: string }) {
+export function CTA({ title = "Let's build your next move.", text = "Tell us what your team needs. We'll help you find the right way forward." }: { title?: string; text?: string }) {
   return (
     <section className="site-cta photo-cta">
-      <Img src={image} alt="" className="photo-cta-image" />
       <div className="site-container site-cta-content" data-page-reveal><div><p className="section-eyebrow">Together with Ccentrik</p><h2 className="section-title">{title}</h2><p>{text}</p></div><Link href="/contact-us" className="button-secondary">Let&apos;s connect <span aria-hidden="true">↗</span></Link></div>
     </section>
   );

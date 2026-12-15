@@ -1,0 +1,38 @@
+/* Homepage strips browse independently of vertical page scrolling. */
+.manual-photo-rail .rail-stage { position: relative; height: auto; padding-block: 64px 32px; }
+.manual-photo-rail .rail-view {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: max(24px, calc((100vw - 1280px) / 2));
+}
+.manual-photo-rail .rail-item,
+.manual-photo-rail .rail-card { scroll-snap-align: start; }
+.product-manual-all .product-card-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  grid-template-columns: none;
+  align-items: start;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  gap: 24px;
+  padding-bottom: 16px;
+}
+.product-manual-all .showcase-card { min-width: 0; scroll-snap-align: start; }
+.product-manual-all .product-manual-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 12px; }
+.product-manual-all .product-manual-controls > p { font-size: 12px; line-height: 1.6; color: var(--color-copy); }
+.product-manual-all .product-manual-controls button { width: 44px; height: 44px; }
+.clients-section .manual-client-rail { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x proximity; mask-image: none; -webkit-mask-image: none; }
+.manual-client-rail .belt-track { animation: none; padding-inline: max(24px, calc((100vw - 1280px) / 2)); }
+.manual-client-rail [aria-hidden="true"] { display: none; }
+.manual-client-rail .belt-card { scroll-snap-align: start; }
+:is(.manual-photo-rail .rail-view, .product-manual-all .product-card-list, .manual-client-rail, .ins-row) { scrollbar-width: none; cursor: grab; }
+:is(.manual-photo-rail .rail-view, .product-manual-all .product-card-list, .manual-client-rail, .ins-row)::-webkit-scrollbar { display: none; }
+.manual-scroll-rail.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.manual-scroll-rail.is-dragging a { cursor: grabbing; }
+@media (max-width: 767px) {
+  .product-manual-all .showcase-card { grid-template-columns: minmax(0, 1fr); }
+  .manual-photo-rail .rail-view { scroll-padding-inline: 20px; }
+}

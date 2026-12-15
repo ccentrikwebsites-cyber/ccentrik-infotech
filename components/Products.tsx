@@ -1,16 +1,18 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { products, type Product } from "@/lib/products";
-import { PRODUCT_PIN_QUERY, PRODUCT_TOP, clamp01, productLayout, productFrame } from "@/lib/productMotion";
+import { useManualRail } from "@/lib/useManualRail";
 import ProductPreview from "./ProductPreview";
 import VeloLogo from "./VeloLogo";
+import SelloraLogo from "./SelloraLogo";
+import ResolvedLogo from "./ResolvedLogo";
 
 function ProductCard({ product: p }: { product: Product }) {
   return <article className={`showcase-card showcase-${p.slug}`} aria-label={p.name}>
     <div className="showcase-card-copy">
       <p className="showcase-category">{p.category}</p>
-      <h3>{p.slug === "recruitment-hr" ? <VeloLogo /> : p.name}</h3>
+      <h3>{p.slug === "recruitment-hr" ? <VeloLogo /> : p.slug === "sales-crm" ? <SelloraLogo /> : p.slug === "itsm" ? <ResolvedLogo /> : p.name}</h3>
       <p className="showcase-promise">{p.tagline}</p>
       <p className="showcase-description">{p.intro}</p>
       <div className="product-story-actions"><Link className="button-primary" href={`/products/${p.slug}`}>Explore {p.short}<span aria-hidden="true">↗</span></Link><Link className="product-text-link" href="/contact-us">Book a demo</Link></div>
@@ -21,82 +23,43 @@ function ProductCard({ product: p }: { product: Product }) {
 }
 
 export default function Products() {
-  const [pinned, setPinned] = useState(false);
-  const track = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const area = useRef<HTMLDivElement>(null);
-  const cards = useRef<(HTMLDivElement | null)[]>([]);
-  const docks = useRef<(HTMLAnchorElement | null)[]>([]);
-  const progress = useRef<HTMLDivElement>(null);
-
+  const list = useRef<HTMLDivElement>(null);
+  useManualRail(list);
+  const listId = useId();
+  const [position, setPosition] = useState({ index: 0, prev: false, next: true });
+  const updatePosition = () => {
+    const el = list.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    if (!el || !card) return;
+    const step = card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
+    setPosition({ index: Math.min(products.length - 1, Math.round(el.scrollLeft / step)), prev: el.scrollLeft > 2, next: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
+  };
+  const move = (direction: number) => {
+    const el = list.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    if (!el || !card) return;
+    const step = card.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
+    el.scrollTo({ left: (Math.round(el.scrollLeft / step) + direction) * step, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
   useEffect(() => {
-    const mq = window.matchMedia(PRODUCT_PIN_QUERY);
-    const change = () => setPinned(mq.matches);
-    change(); mq.addEventListener("change", change);
-    return () => mq.removeEventListener("change", change);
+    if (!list.current) return;
+    const observer = new ResizeObserver(updatePosition);
+    observer.observe(list.current);
+    updatePosition();
+    return () => observer.disconnect();
   }, []);
-
-  useEffect(() => {
-    if (!pinned || !track.current || !stage.current || !area.current) return;
-    const tr = track.current, st = stage.current, ar = area.current;
-    const els = cards.current.filter((el): el is HTMLDivElement => !!el);
-    let layout: ReturnType<typeof productLayout>, raf = 0, shown = 0, last = 0, disposed = false;
-    const frame = (now: number) => {
-      if (!layout) return;
-      const real = -tr.getBoundingClientRect().top;
-      const dt = last ? Math.min(now - last, 50) : 16;
-      last = now;
-      shown += (real - shown) * (1 - Math.exp(-dt / 95));
-      if (Math.abs(real - shown) < .25) shown = real;
-      els.forEach((el, i) => {
-        const f = productFrame(layout, shown, i);
-        el.style.transform = `translate3d(${f.x}px, ${f.y}px, 0) scale(${f.scale})`;
-        el.style.zIndex = String(f.move > 0 && f.move < 1 ? 10 : i + 1);
-        el.style.visibility = f.arrive > 0 && f.move < 1 ? "visible" : "hidden";
-        el.style.opacity = String(f.opacity);
-        const inner = el.firstElementChild as HTMLElement;
-        inner.style.transform = `perspective(1600px) rotateX(${f.tiltX}deg) rotateY(${f.tiltY}deg)`;
-        el.inert = f.arrive < .5 || f.move > .8;
-        el.setAttribute("aria-hidden", String(el.inert));
-        const dock = docks.current[i];
-        if (dock) {
-          dock.style.opacity = String(f.dockOpacity);
-          dock.style.visibility = f.dockOpacity > 0 ? "visible" : "hidden";
-          dock.inert = f.dockOpacity < .8;
-        }
-      });
-      if (progress.current) progress.current.style.transform = `scaleX(${clamp01(shown / layout.story)})`;
-      st.style.height = `${layout.height - Math.min(Math.max(real - layout.story, 0), layout.height - layout.endHeight)}px`;
-      if (shown !== real) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
-    };
-    const schedule = () => { if (!raf) raf = requestAnimationFrame(frame); };
-    const measure = () => {
-      if (disposed) return;
-      els.forEach(el => { el.style.height = "auto"; });
-      const height = Math.max(...els.map(el => el.offsetHeight));
-      els.forEach(el => { el.style.height = `${height}px`; });
-      layout = productLayout(ar.clientWidth, window.innerHeight, height, els.length);
-      ar.style.setProperty("--dock-height", `${layout.shelfHeight}px`);
-      tr.style.height = `${layout.story + layout.height}px`;
-      shown = -tr.getBoundingClientRect().top;
-      schedule();
-    };
-    measure(); document.fonts.ready.then(measure);
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", measure);
-    return () => { disposed = true; cancelAnimationFrame(raf); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", measure); };
-  }, [pinned]);
 
   return <section id="products" className="product-collection" aria-labelledby="products-heading">
     <div className="site-container showcase-heading"><p className="section-eyebrow">Our products</p><div><h2 id="products-heading" className="section-title">Good teams deserve<br />better tools.</h2><p>More time with customers. The right people hired.<br />One less issue waiting to be solved.</p></div></div>
-    {pinned ? <div ref={track} className="product-flight-track" key="flight">
-      <div ref={stage} className="product-flight-stage">
-        <div className="site-container"><div ref={area} className="product-flight-area">
-          <div className="product-dock-shelf" style={{ top: PRODUCT_TOP }} aria-label="Explore our products">{products.map((p, i) => <Link ref={el => { docks.current[i] = el; }} key={p.slug} href={`/products/${p.slug}`} className={`product-dock dock-${p.slug}`} style={{ visibility: "hidden" }}><span>{p.category}</span><strong>{p.short}</strong><span className="product-dock-link">Explore product <span aria-hidden="true">↗</span></span></Link>)}</div>
-          {products.map((p, i) => <div key={p.slug} ref={el => { cards.current[i] = el; }} className="product-flight-card" style={{ visibility: "hidden" }}><div className="product-flight-inner"><ProductCard product={p} /></div></div>)}
-        </div></div>
-        <div className="product-flight-guide"><span>Keep scrolling. Meet your next tool.</span><div><div ref={progress} /></div><span aria-hidden="true">↓</span></div>
+    <div key="list" className="site-container product-manual product-manual-all">
+      <div ref={list} id={listId} className="product-card-list" onScroll={updatePosition} tabIndex={0} aria-label="Our products. Swipe or use the arrow buttons to browse.">{products.map(p => <ProductCard key={p.slug} product={p} />)}</div>
+      <div className="product-manual-controls">
+        <p aria-live="polite" aria-atomic="true">{position.index + 1} of {products.length} products · Swipe to explore</p>
+        <div className="flex gap-2">
+          <button type="button" className="ins-nav" onClick={() => move(-1)} disabled={!position.prev} aria-controls={listId} aria-label="Previous product">←</button>
+          <button type="button" className="ins-nav" onClick={() => move(1)} disabled={!position.next} aria-controls={listId} aria-label="Next product">→</button>
+        </div>
       </div>
-    </div> : <div key="list" className="site-container product-card-list">{products.map(p => <ProductCard key={p.slug} product={p} />)}</div>}
+    </div>
   </section>;
 }

@@ -1,4 +1,4 @@
-// NOTE: Product names are placeholders and not final. Change `name` / `short` here and
+// Sellora, Velo and Resolved are final brand names. Change `name` / `short` here and
 // every page (listing, detail, nav, footer) updates automatically. `slug` drives the URL.
 export type Product = {
   slug: string;
@@ -18,10 +18,10 @@ export type Product = {
 export const products: Product[] = [
   {
     slug: "sales-crm",
-    name: "Sales CRM",
-    short: "Sales CRM",
+    name: "Sellora",
+    short: "Sellora",
     category: "Sales & Customer Engagement",
-    tagline: "Turn every lead into a lasting customer relationship",
+    tagline: "Pitch. Connect. Convert.",
     intro:
       "One simple place for your sales team to see every lead, deal and customer, so they can spend less time on paperwork and more time talking to people.",
     img: "/img/1.png",
@@ -82,8 +82,8 @@ export const products: Product[] = [
   },
   {
     slug: "itsm",
-    name: "ITSM",
-    short: "ITSM",
+    name: "Resolved",
+    short: "Resolved",
     category: "IT Service Management",
     tagline: "Resolve issues faster with a ticketing system your teams will love",
     intro:

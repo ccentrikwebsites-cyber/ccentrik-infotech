@@ -1,3 +1,6 @@
+"use client";
+import { useRef } from "react";
+import { useManualRail } from "@/lib/useManualRail";
 // Logos live in public/clients. To add a client, drop the file there and add a line here.
 // `dark` is for logos with white lettering.
 const clients: { name: string; file: string; dark?: boolean }[] = [
@@ -16,14 +19,15 @@ const clients: { name: string; file: string; dark?: boolean }[] = [
 ];
 
 export default function Clients() {
+  const rail = useRef<HTMLDivElement>(null);
+  useManualRail(rail);
   return (
     <section id="clients" aria-labelledby="clients-heading" className="clients-section py-10 sm:py-12">
       <div className="site-container mb-7 text-center">
         <h2 id="clients-heading" className="hero-title text-xl font-bold sm:text-2xl">Our Clients</h2>
         <p className="mt-3 text-sm text-copy">Working together across industries.</p>
       </div>
-      <div className="belt">
-        {/* the list is rendered twice so the loop has no gap; each li stays still as the hover area, only the card inside moves */}
+      <div ref={rail} className="belt manual-client-rail" tabIndex={0} aria-label="Our clients. Swipe, drag or use arrow keys to browse.">
         <div className="belt-track">
           {[0, 1].map((copy) => (
             <ul key={copy} className="flex shrink-0" aria-hidden={copy === 1}>

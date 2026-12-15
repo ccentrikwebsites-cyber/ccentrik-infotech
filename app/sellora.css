@@ -1,0 +1,60 @@
+.sellora-page { background: #fff; color: #123c76; }
+.sellora-intro { padding-top: 136px; padding-bottom: 44px; }
+.sellora-back { display: inline-block; padding: 10px 0; color: #426387; font-size: 13px; }
+.sellora-intro-row { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin: 28px 0 38px; }
+.sellora-intro-row > .sellora-logo { font-size: 48px; }
+.sellora-intro-row > .resolved-logo { font-size: 48px; }
+.sellora-team-cta > .resolved-logo { font-size: 40px; }
+.sellora-intro-row > p { font-size: 13px; color: #426387; }
+.sellora-page h1 { max-width: 850px; font-size: clamp(38px, 4.7vw, 64px); font-weight: 650; line-height: 1.12; letter-spacing: -.05em; }
+.sellora-intro > p { max-width: 600px; font-size: 16px; line-height: 1.85; color: #426387; margin-top: 22px; }
+.sellora-story-nav { display: flex; align-items: center; gap: 24px; margin-top: 24px; color: #0a6cd8; font-size: 14px; }
+.sellora-story-nav a { padding-block: 10px; font-weight: 600; }
+.sellora-story-nav span { color: #6b9bc9; }
+.sellora-story { padding-bottom: 32px; }
+.sellora-banners { display: grid; gap: 28px; }
+.sellora-banner { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; overflow: hidden; border-radius: 22px; background: #edf5ff; min-width: 0; scroll-margin-top: 116px; }
+.sellora-banner-copy { padding: clamp(28px, 4vw, 56px); padding-right: 18px; position: relative; z-index: 1; }
+.sellora-banner-stage { color: #0a6cd8; font-size: 16px; font-weight: 600; margin-bottom: 22px; }
+.sellora-banner .sellora-banner-copy > :is(h2,h3) { color: #123c76; font-size: clamp(30px, 3.3vw, 46px); line-height: 1.15; font-weight: 650; letter-spacing: -.045em; white-space: pre-line; }
+.sellora-banner-copy > p:not(.sellora-banner-stage) { max-width: 420px; color: #426387; font-size: 14px; line-height: 1.85; margin-top: 22px; }
+.sellora-banner-copy ul { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; margin: 22px 0 28px; list-style: none; }
+.sellora-banner-copy li { color: #23568b; font-size: 12px; line-height: 1.6; }
+.sellora-banner-copy li::before { content: "✓"; color: #0a6cd8; margin-right: 7px; }
+.sellora-banner .button-primary { background: #0a6cd8; color: #fff; font-size: 13px; box-shadow: none; }
+.sellora-banner .button-primary:hover { background: #0852a8; }
+.sellora-banner-art { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.sellora-banner-connect { background: #e6f2fc; }
+.sellora-banner-convert { background: #edf5ff; }
+.sellora-banner-connect .sellora-banner-copy { grid-column: 2; grid-row: 1; padding-right: clamp(28px, 4vw, 56px); padding-left: 22px; }
+.sellora-banner-connect .sellora-banner-art { grid-column: 1; grid-row: 1; }
+.sellora-banner .sellora-listing-logo { margin: 0 0 28px; }
+.sellora-banner .sellora-listing-logo > .sellora-logo { font-size: 40px; }
+.sellora-team { padding-block: 64px 72px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+.sellora-team h2 { font-size: clamp(28px, 3vw, 40px); line-height: 1.2; font-weight: 650; }
+.sellora-team p { color: #426387; font-size: 14px; line-height: 1.85; margin-top: 20px; max-width: 460px; }
+.sellora-team-cta { justify-self: center; }
+.sellora-team-cta > .sellora-logo { font-size: 40px; }
+.sellora-team-cta p { margin: 14px 0 24px; color: #0a6cd8; }
+.sellora-other { display: flex; gap: 28px; padding-block: 24px 40px; border-top: 1px solid #dbe9f7; font-size: 13px; flex-wrap: wrap; }
+.sellora-other p { margin-right: auto; color: #426387; }
+.sellora-page a:focus-visible, .sellora-banners a:focus-visible { outline: 2px solid #0a6cd8; outline-offset: 5px; }
+@media (max-width: 1000px) { .sellora-banner-copy { padding: 32px; padding-right: 12px; } .sellora-banner .sellora-banner-copy > :is(h2,h3) { font-size: 32px; } }
+@media (max-width: 760px) {
+  .sellora-intro { padding-top: 112px; padding-bottom: 30px; }
+  .sellora-intro-row { align-items: flex-start; flex-direction: column; gap: 22px; margin-bottom: 28px; }
+  .sellora-intro-row > .sellora-logo { font-size: 42px; }
+  .sellora-intro-row > .resolved-logo { font-size: 42px; }
+  .sellora-page h1 br { display: none; }
+  .sellora-banners { gap: 20px; }
+  .sellora-banner { grid-template-columns: 1fr; border-radius: 16px; }
+  .sellora-banner-copy, .sellora-banner-connect .sellora-banner-copy { grid-column: auto; grid-row: auto; padding: 30px 28px 8px; }
+  .sellora-banner-connect .sellora-banner-art { grid-column: auto; grid-row: auto; }
+  .sellora-banner-stage { margin-bottom: 16px; }
+  .sellora-banner .sellora-banner-copy > :is(h2,h3) { font-size: 34px; white-space: normal; }
+  .sellora-banner-art { max-width: 600px; margin-inline: auto; }
+  .sellora-team { grid-template-columns: 1fr; gap: 36px; padding-block: 36px 48px; }
+  .sellora-team-cta { justify-self: start; }
+  .sellora-other { gap: 18px; }
+  .sellora-other p { width: 100%; }
+}

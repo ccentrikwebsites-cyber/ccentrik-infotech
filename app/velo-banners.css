@@ -8,7 +8,10 @@
 .velo-campaign-copy > p:last-of-type { max-width: 370px; margin-top: 18px; color: var(--color-copy); font-size: 14px; line-height: 1.8; }
 .velo-campaign-copy > a { margin-top: 24px; min-height: 44px; }
 .velo-campaign-art { display: block; width: 100%; height: auto; margin-top: auto; padding-top: 20px; mix-blend-mode: multiply; }
-.velo-campaign-onboarding { background: #edf8fa; }
+.velo-campaign-onboarding { background: #e7f1fc; }
+.product-campaign-pair .section-title { font-size: 40px; }
+.product-campaign-pair .velo-campaign-copy > p:last-of-type { min-height: 76px; }
+.product-campaign-card-1 { background: #e7f1fc; }
 .velo-campaign-card a:focus-visible { outline: 2px solid #0a6cd8; outline-offset: 5px; }
 @media (max-width: 700px) {
   .velo-campaign-heading { flex-direction: column; align-items: flex-start; gap: 14px; }

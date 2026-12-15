@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useState } from "react";
-import Img from "@/components/Img";
 import ServiceFeatureIcon from "@/components/ServiceFeatureIcon";
 import { nav, getDetail } from "@/lib/serviceNav";
 
@@ -49,7 +48,6 @@ export default function ServicesExplorer() {
 
       <div key={d.id} className="min-w-0">
         <h2 className="section-title">{d.title}</h2>
-        <div className="mt-6 h-64 overflow-hidden rounded-2xl shadow-lg sm:h-80"><Img src={d.id === "tm-staff-augmentation" ? "/img/pages/team.webp" : d.id === "ams" || d.id === "implementation" ? "/img/pages/manufacturing.webp" : "/img/pages/architecture.webp"} alt={d.title} /></div>
 
         <section className="service-feature-layout mt-12 text-center">
           <h2 className="text-2xl font-semibold">{d.heading}</h2>

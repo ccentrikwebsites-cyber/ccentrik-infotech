@@ -34,19 +34,17 @@ export default function Header() {
     const on = () => {
       const hero = document.getElementById("hero");
       // Home: stay transparent while the hero video is still on screen
-      // hide header while the pinned AI video section is on screen
-      const ai = document.getElementById("ai");
       // also hide while the fullscreen journey video is pinned
       const jr = document.getElementById("journey");
       let hide = false;
-      if (ai && window.matchMedia("(min-width: 768px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)").matches) { const r = ai.getBoundingClientRect(); hide = r.top <= 40 && r.bottom > window.innerHeight * 0.5; }
-      if (jr) { const r = jr.getBoundingClientRect(); hide = hide || (r.top <= 40 && r.bottom > window.innerHeight * 0.5); }
+      if (jr && window.matchMedia("(min-width: 901px)").matches) { const r = jr.getBoundingClientRect(); hide = hide || (r.top <= 40 && r.bottom > window.innerHeight * 0.5); }
       setHidden(hide);
       setScrolled(hero ? hero.getBoundingClientRect().bottom <= 80 : window.scrollY > 40);
     };
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
   }, []);
 
   return (

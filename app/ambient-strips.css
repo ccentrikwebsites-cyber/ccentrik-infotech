@@ -1,0 +1,40 @@
+/* Slow image-only motion keeps strip captions and controls steady. */
+:is(.photo-card-image, .image-banner-photo, .velo-campaign-art, .sellora-banner-art) {
+  animation: strip-photo-drift 18s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+:is(.velo-campaign-art, .sellora-banner-art) {
+  animation-name: strip-art-float;
+  animation-duration: 12s;
+  transform-origin: center 65%;
+}
+[data-ambient-visible="true"] { animation-play-state: running; }
+:is(.rail-item, .photo-card, .velo-campaign-card, .sellora-banner):nth-child(2n) > :is(.photo-card-image, .velo-campaign-art, .sellora-banner-art),
+.rail-item:nth-child(2n) .photo-card-image {
+  animation-delay: -6s;
+  animation-direction: alternate-reverse;
+}
+:is(.rail-item, .photo-card, .sellora-banner):nth-child(3n) :is(.photo-card-image, .sellora-banner-art),
+.photo-card:nth-child(3n) > .photo-card-image {
+  animation-duration: 21s;
+  animation-delay: -9s;
+}
+.photo-card:is(:hover, :focus-visible) > .photo-card-image { animation-play-state: paused; }
+@keyframes strip-photo-drift {
+  from { transform: scale(1.045) translate3d(-.5%, -.25%, 0); }
+  to { transform: scale(1.075) translate3d(.5%, .25%, 0); }
+}
+@keyframes strip-art-float {
+  from { transform: translate3d(0, 3px, 0) scale(1); }
+  to { transform: translate3d(0, -4px, 0) scale(1.012); }
+}
+@media (max-width: 767px) {
+  :is(.velo-campaign-art, .sellora-banner-art) { animation-duration: 16s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.photo-card-image, .image-banner-photo, .velo-campaign-art, .sellora-banner-art) {
+    animation: none;
+    transform: none;
+  }
+  .photo-card:hover > .photo-card-image { transform: none; }
+}

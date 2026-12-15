@@ -8,7 +8,7 @@ export default function ProductsHero() {
       <div className="products-banner-copy">
         <p className="products-banner-label">Our products</p>
         <h1 id="products-banner-title">Better tools.<br />For everyday work.</h1>
-        <p className="products-banner-description">Bring customer conversations, hiring and service requests into a clearer flow. Discover Sales CRM, Velo and ITSM.</p>
+        <p className="products-banner-description">Bring customer conversations, hiring and service requests into a clearer flow. Discover Sellora CRM, Velo and Resolved for IT service management.</p>
         <div className="products-banner-actions">
           <a href="#product-range" className="button-primary">Explore our products</a>
           <Link href="/contact-us" className="products-banner-text-link">Request a demo</Link>

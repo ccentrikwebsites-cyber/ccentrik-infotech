@@ -2,10 +2,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { posts } from "@/lib/content";
+import { storyImages, uniqueImage } from "@/lib/editorial-images";
 import StoryCard from "./StoryCard";
+import { useManualRail } from "@/lib/useManualRail";
 
 export default function InsightsGrid() {
   const ref = useRef<HTMLDivElement>(null);
+  useManualRail(ref);
   const carouselId = useId();
   const [position, setPosition] = useState({ start: 1, end: 3, prev: false, next: true });
 
@@ -47,14 +50,8 @@ export default function InsightsGrid() {
           <Link href="/insights" className="insights-all shrink-0 self-start text-sm font-semibold text-brand sm:self-auto">View all insights <span aria-hidden="true">↗</span></Link>
         </div>
 
-        <div ref={ref} id={carouselId} onScroll={updatePosition} tabIndex={0} aria-label="Stories. Use the arrow buttons or swipe to browse." onKeyDown={(event) => {
-          if (event.target !== event.currentTarget) return;
-          if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-            event.preventDefault();
-            go(event.key === "ArrowLeft" ? -1 : 1);
-          }
-        }} className="ins-row no-scrollbar mt-8">
-          {posts.map((post) => <StoryCard key={post.slug} post={post} />)}
+        <div ref={ref} id={carouselId} onScroll={updatePosition} tabIndex={0} aria-label="Stories. Use the arrow buttons or swipe to browse." className="ins-row no-scrollbar mt-8">
+          {posts.map((post) => <StoryCard key={post.slug} post={{ ...post, img: uniqueImage(`home-insight-${storyImages[post.slug]}`) }} />)}
         </div>
 
         <div className="mt-6 flex items-center justify-between">

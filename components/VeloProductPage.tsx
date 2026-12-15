@@ -58,6 +58,6 @@ export default function VeloProductPage({ product }: { product: Product }) {
     </section>
 
     <CTA title="Take a closer look at Velo." text="Tell us how your team hires. We’ll walk you through the product." />
-    <nav className="velo-detail-other" aria-label="Other products"><div className="site-container"><p>Also from Ccentrik</p><Link href="/products/sales-crm">Sales CRM <span aria-hidden="true">↗</span></Link><Link href="/products/itsm">ITSM <span aria-hidden="true">↗</span></Link></div></nav>
+    <nav className="velo-detail-other" aria-label="Other products"><div className="site-container"><p>Also from Ccentrik</p><Link href="/products/sales-crm">Sellora <span aria-hidden="true">↗</span></Link><Link href="/products/itsm">Resolved <span aria-hidden="true">↗</span></Link></div></nav>
   </div></PageShell>;
 }

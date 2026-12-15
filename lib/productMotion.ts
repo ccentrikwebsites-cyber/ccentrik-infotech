@@ -1,4 +1,4 @@
-export const PRODUCT_PIN_QUERY = "(min-width: 900px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)";
+export { SCROLL_CARDS_QUERY as PRODUCT_PIN_QUERY } from "./scrollCards";
 export const PRODUCT_HOLD = .42;
 export const PRODUCT_MOVE = .78;
 export const PRODUCT_TOP = 108;

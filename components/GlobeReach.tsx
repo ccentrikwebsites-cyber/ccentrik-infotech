@@ -78,6 +78,16 @@ export default function GlobeReach() {
     let shown = 0; // progress being drawn; glides towards the real one
 
     const applyScroll = () => {
+      if (window.matchMedia("(max-width: 900px)").matches) {
+        // Mobile has a normal document layout; page scrolling never moves the stats.
+        [globeBox.current, copy.current, tags.current, ...circles.current].forEach(el => {
+          if (!el) return;
+          ["width", "height", "margin-left", "transform"].forEach(property => el.style.removeProperty(property));
+          el.style.opacity = "1";
+        });
+        nums.current.forEach((number, i) => { if (number) number.textContent = `${STATS[i].to}${STATS[i].suffix}`; });
+        return;
+      }
       const { S, W, H, top } = layout();
       const p = shown;
       const enter = ease(clamp(p / 0.3));           // globe rises out
@@ -369,8 +379,8 @@ export default function GlobeReach() {
   }, []);
 
   return (
-    <div ref={wrap} className="relative" style={{ height: "200vh" }}>
-      <div ref={stage} className="sticky top-0 h-screen w-full overflow-hidden">
+    <div ref={wrap} className="globe-reach relative" style={{ height: "200vh" }}>
+      <div ref={stage} className="globe-stage sticky top-0 h-screen w-full overflow-hidden">
         <div ref={copy} className="relative z-10 mx-auto max-w-2xl px-5 pt-24 text-center will-change-transform sm:pt-28">
           <h2 className="hero-title text-3xl font-semibold sm:text-5xl">We Have A Global Reach</h2>
           <p className="mx-auto mt-4 max-w-xl [@media(max-height:680px)]:hidden text-sm leading-relaxed text-copy">
@@ -381,11 +391,11 @@ export default function GlobeReach() {
           </Link>
         </div>
 
-        <div ref={globeBox} className="absolute bottom-3 left-1/2 will-change-transform sm:bottom-3">
+        <div ref={globeBox} className="globe-visual absolute bottom-3 left-1/2 will-change-transform sm:bottom-3">
           <div ref={canvasHost} className="h-full w-full" />
         </div>
 
-        {STATS.map((s, i) => (
+        <div className="globe-stats">{STATS.map((s, i) => (
           <div key={s.label} ref={(el) => { circles.current[i] = el; }}
             className={`absolute left-0 top-0 z-20 grid place-items-center rounded-full text-center will-change-transform ${s.tone === "lav" ? "bg-[#efeaff]" : "bg-[#e1eeff]"} shadow-[0_18px_50px_rgba(10,27,51,.12)]`}
             style={{ opacity: 0 }}>
@@ -394,7 +404,7 @@ export default function GlobeReach() {
               <span className="mt-1 block whitespace-pre-line text-xs font-semibold leading-tight text-ink sm:text-sm [@media(max-height:680px)]:text-[9px]">{s.label}</span>
             </div>
           </div>
-        ))}
+        ))}</div>
 
         <div ref={tags} className="pointer-events-none absolute inset-x-0 bottom-1 z-10 hidden text-center text-[11px] font-medium tracking-wide text-copy sm:block" style={{ opacity: 0 }}>
           {SERVED.map((s) => s.name).join("  ·  ")}

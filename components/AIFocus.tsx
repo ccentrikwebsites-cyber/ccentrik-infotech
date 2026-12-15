@@ -1,5 +1,7 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { aiCardImages, uniqueImage } from "@/lib/editorial-images";
+import { useRef } from "react";
+import { useManualRail } from "@/lib/useManualRail";
 import Link from "next/link";
 import Img from "./Img";
 import PhotoRailControls from "./PhotoRailControls";
@@ -15,99 +17,43 @@ const items = [
 ];
 
 const photos = [
-  ["ai-human", "Technology consultant working with an illuminated glass display"],
-  ["data-insights", "Analyst working with an intelligent enterprise interface"],
-  ["cloud-infrastructure", "Connected infrastructure in a modern data centre"],
-  ["cloud-applications", "Architectural glass corridor illustrating connected cloud applications"],
-  ["intelligent-manufacturing", "Engineer overseeing intelligent manufacturing operations"],
+  ["ai-custom", "Illustrative scene of a developer reviewing a business process beside a laptop"],
+  ["ai-joule", "Illustrative scene of a consultant helping a colleague use enterprise software"],
+  ["ai-integrations", "Engineer checking connected infrastructure in a modern data centre"],
+  ["ai-cap", "Illustrative scene of developers pairing on an enterprise application"],
+  ["ai-agents", "Illustrative scene of an operations professional reviewing approval folders"],
   ["data-insights", "Analyst exploring connected business data"],
-  ["people-collaboration", "Consultants sharing knowledge around a laptop"],
+  ["ai-adoption", "Illustrative hands-on enterprise software training workshop"],
 ];
 
-const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-
-// Page scroll drives the photo strip on desktop; smaller screens use native swipe.
+// Browse cards manually without holding the page scroll.
 export default function AIFocus() {
-  const wrap = useRef<HTMLDivElement>(null);
   const view = useRef<HTMLDivElement>(null);
-  const track = useRef<HTMLDivElement>(null);
+  useManualRail(view);
 
-  const vid = useRef<HTMLVideoElement>(null);
-  const shade = useRef<HTMLDivElement>(null);
-  const head = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)");
-    let dist = 0, raf = 0;
-    const measure = () => {
-      const w = wrap.current, v = view.current, t = track.current;
-      if (!w || !v || !t) return;
-      if (!mq.matches) { w.style.height = "auto"; return; }
-      dist = Math.max(0, t.scrollWidth - v.clientWidth);
-      w.style.height = `${window.innerHeight + dist * 0.75}px`;
-    };
-    const update = () => {
-      raf = 0;
-      const w = wrap.current, t = track.current;
-      if (!w || !t) return;
-      if (!mq.matches) {
-        t.style.transform = "none";
-        if (head.current) { head.current.style.opacity = "1"; head.current.style.transform = "none"; }
-        if (vid.current) vid.current.style.transform = "none";
-        if (shade.current) shade.current.style.opacity = "0.8";
-        Array.from(t.children).forEach((child) => { const el = child as HTMLElement; el.style.opacity = "1"; el.style.transform = "none"; });
-        return;
-      }
-      const p = clamp(-w.getBoundingClientRect().top / Math.max(1, w.offsetHeight - window.innerHeight));
-      t.style.transform = `translate3d(${-p * dist}px,0,0)`;
-      // cinematic: slow push-in on the video, background deepens as you read
-      if (vid.current) vid.current.style.transform = `scale(${1.05 + p * 0.15})`;
-      if (shade.current) shade.current.style.opacity = String(0.55 + p * 0.45);
-      if (head.current) {
-        head.current.style.opacity = String(1 - clamp(p / 0.35));
-        head.current.style.transform = `translate3d(0,${-p * 40}px,0)`;
-      }
-      // each card eases in as it enters from the right edge
-      const vw = window.innerWidth;
-      Array.from(t.children).forEach((c) => {
-        const el = c as HTMLElement;
-        const k = clamp((vw - el.getBoundingClientRect().left) / (vw * 0.3));
-        el.style.opacity = String(k);
-        el.style.transform = `translate3d(0,${(1 - k) * 36}px,0) scale(${0.94 + 0.06 * k})`;
-      });
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    const onResize = () => { measure(); onScroll(); };
-    measure(); update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
-    mq.addEventListener("change", onResize);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onResize); mq.removeEventListener("change", onResize); cancelAnimationFrame(raf); };
-  }, []);
 
   return (
-    <div ref={wrap} id="ai" className="content-rail photo-rail photo-rail-dark relative">
-      <section className="rail-stage sticky top-0 isolate flex h-screen flex-col justify-center overflow-hidden pt-6">
+    <div id="ai" className="content-rail manual-photo-rail photo-rail photo-rail-dark relative">
+      <section className="rail-stage isolate flex flex-col justify-center overflow-hidden pt-6">
         <video
-          ref={vid}
           className="pointer-events-none absolute inset-0 -z-20 h-full w-full scale-105 object-cover blur-[2px] will-change-transform"
           src="/video/gemini_generated_video_4e9f8e18.mp4"
           autoPlay muted loop playsInline preload="auto" aria-hidden
         />
-        <div ref={shade} aria-hidden className="absolute inset-0 -z-10 bg-black/40" style={{ opacity: 0.55 }} />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-black/40" style={{ opacity: 0.8 }} />
         <div aria-hidden className="absolute inset-0 -z-10 [background:radial-gradient(ellipse_at_center,transparent_40%,rgba(0,0,0,.45)_100%)]" />
 
-        <div ref={head} className="site-container will-change-transform">
+        <div className="site-container will-change-transform">
           <h2 className="hero-title text-3xl font-semibold text-white sm:text-5xl">AI-Powered SAP Solutions</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base [@media(max-height:700px)]:hidden">Custom AI solutions, Joule, integrations and BTP CAP apps, built to make your SAP landscape smarter.</p>
         </div>
 
-        <div ref={view} className="rail-view mt-2 w-full overflow-hidden">
-          <div ref={track} className="rail-track flex w-max gap-5 py-6 ">
+        <div ref={view} tabIndex={0} aria-label="AI solutions. Swipe or use the arrow buttons to browse." className="rail-view mt-2 w-full overflow-x-auto">
+          <div className="rail-track flex w-max gap-5 py-6 ">
             {items.map((it, i) => (
               <div key={it.name} className="rail-item will-change-transform">
                 <Link href={it.href} className="rail-card photo-card group" aria-describedby={`ai-description-${i}`}>
-                  <Img src={`/img/premium/${photos[i][0]}.webp`} alt={photos[i][1]} className="photo-card-image" />
+                  <Img src={uniqueImage(aiCardImages[i])} alt={photos[i][1]} className="photo-card-image" />
                   <div className="photo-card-shade" aria-hidden="true" />
                   <p id={`ai-description-${i}`} className="sr-only">{it.text} {it.points.join(". ")}</p>
                   <div className="photo-card-caption"><h3>{it.name}</h3><span aria-hidden="true">&rsaquo;</span></div>

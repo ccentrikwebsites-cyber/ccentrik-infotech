@@ -6,6 +6,6 @@ export function Editorial({ image, alt, title, children }: { image: string; alt:
 export function Principles({ items }: { items: readonly (readonly string[])[] }) {
  return <div className="principle-grid">{items.map(([title,text])=><div key={title} className="principle-item"><h3>{title}</h3><p>{text}</p></div>)}</div>;
 }
-export function PillarCards({ items }: { items: { slug: string; title: string; sub: string; img: string; text: string }[] }) {
- return <div className="pillar-grid">{items.map(p=><Link className="pillar-card" href={`/${p.slug}`} key={p.slug}><div className="pillar-photo"><Img src={p.img} alt={`Illustrative image for ${p.title.toLowerCase()}`} /></div><div className="pillar-copy"><p className="section-eyebrow">{p.title}</p><h3>{p.sub}</h3><p>{p.text}</p><span className="product-text-link">Explore our approach ↗</span></div></Link>)}</div>;
+export function PillarCards({ items, showImages = true }: { showImages?: boolean; items: { slug: string; title: string; sub: string; img: string; text: string }[] }) {
+ return <div className="pillar-grid">{items.map(p=><Link className="pillar-card" href={`/${p.slug}`} key={p.slug}>{showImages && <div className="pillar-photo"><Img src={`/img/unique/pillar-card-${p.slug}.webp`} alt={`Illustrative concept for our ${p.title.toLowerCase()} sustainability pillar`} /></div>}<div className="pillar-copy"><p className="section-eyebrow">{p.title}</p><h3>{p.sub}</h3><p>{p.text}</p><span className="product-text-link">Explore our approach ↗</span></div></Link>)}</div>;
 }

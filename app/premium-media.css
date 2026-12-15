@@ -45,7 +45,7 @@
 .photo-service-directory .service-directory-item p { margin-top: 14px; }
 .photo-service-directory .service-directory-item > span { margin-top: auto; padding-top: 18px; align-self: flex-end; }
 @media (max-width: 960px) { .photo-service-directory { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 767px), (max-height: 639px), (prefers-reduced-motion: reduce) {
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .photo-rail .rail-track { padding-inline: 24px; }
   .photo-rail .photo-card { width: min(82vw, 390px); height: 440px; min-height: 0; }
   .photo-rail .photo-card > .photo-card-caption { display: flex; margin-top: 0; }

@@ -1,0 +1,410 @@
+[
+  {
+    "name": "about-hero",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-c282047e-2086-4574-a543-a0ad9568db79.png",
+    "prompt": "Use case: photorealistic-natural. Generate one unique editorial landscape image for Ccentrik SAP consulting website About page hero. Three Indian enterprise consultants mapping a business process with paper notes at a sunlit blue-glass meeting room table, candid human atmosphere, subtle corporate blue palette, realistic proportions and natural skin texture. Wide 3:2 composition, clear central subject suitable for responsive framing. No text, logos, watermarks, robots, glowing holograms. Illustrative scene, not evidence of actual employees.",
+    "output": "public/img/unique/about-hero.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "team-hero",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-94af1fc6-6aeb-4e03-b4e4-f241a18760af.png",
+    "prompt": "Use case: photorealistic-natural. Asset: unique Ccentrik enterprise website editorial image (team-hero). Scene: A cross-disciplinary group of Indian SAP functional consultants and software engineers reviewing a process sketch together at a bright contemporary workplace, candid editorial scene. Natural realistic photography, subtle corporate blue accents, human and grounded, balanced wide 3:2 framing with main subject fully visible. No text, logos, watermark, robots or holograms. Illustrative, not actual company staff or premises.",
+    "output": "public/img/unique/team-hero.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "services-hero",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-7c1bfcc5-ef30-4df2-b0aa-3a4b9c6d422c.png",
+    "prompt": "Use case: photorealistic-natural. Asset: unique Ccentrik enterprise website editorial image (services-hero). Scene: Two enterprise consultants planning an SAP transformation roadmap with understated physical workflow notes on a blue glass meeting room wall. Natural realistic photography, subtle corporate blue accents, human and grounded, balanced wide 3:2 framing with main subject fully visible. No text, logos, watermark, robots or holograms. Illustrative, not actual company staff or premises.",
+    "output": "public/img/unique/services-hero.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "contact-hero",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-d7864ca1-f182-442f-895f-d7554e100f47.png",
+    "prompt": "Use case: photorealistic-natural. Asset: unique Ccentrik enterprise website editorial image (contact-hero). Scene: An approachable Indian business consultant listening attentively to a client across a small table in a sunlit office, laptop closed, welcoming human conversation. Natural realistic photography, subtle corporate blue accents, human and grounded, balanced wide 3:2 framing with main subject fully visible. No text, logos, watermark, robots or holograms. Illustrative, not actual company staff or premises.",
+    "output": "public/img/unique/contact-hero.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "about-banner",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-834dd900-f363-4ddc-afa4-e96c3dfdf0ff.png",
+    "prompt": "Use case: photorealistic-natural. Asset: unique Ccentrik enterprise website editorial image (about-banner). Scene: A small consulting team sharing ideas over notebooks and coffee around a long table, wide panoramic office view, candid human warmth. Natural realistic photography, subtle corporate blue accents, human and grounded, balanced wide 3:2 framing with main subject fully visible. No text, logos, watermark, robots or holograms. Illustrative, not actual company staff or premises.",
+    "output": "public/img/unique/about-banner.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "team-editorial",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-489a995c-4701-4f3c-83ce-0129338fa84b.png",
+    "prompt": "Use case: photorealistic-natural. Asset: unique Ccentrik enterprise website editorial image (team-editorial). Scene: Contemporary office architecture with a light filled collaborative workspace, blue glass partitions and a small team seen at a distance. Natural realistic photography, subtle corporate blue accents, human and grounded, balanced wide 3:2 framing with main subject fully visible. No text, logos, watermark, robots or holograms. Illustrative, not actual company staff or premises.",
+    "output": "public/img/unique/team-editorial.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "sustainability-banner",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-e7be8568-af98-432a-9181-d443fd478d26.png",
+    "prompt": "Use case: photorealistic-natural. Asset: unique Ccentrik enterprise website editorial image (sustainability-banner). Scene: Wind turbines across green agricultural fields and a winding walking path at sunrise, thoughtful responsible progress, broad landscape. Natural realistic photography, subtle corporate blue accents, human and grounded, balanced wide 3:2 framing with main subject fully visible. No text, logos, watermark, robots or holograms. Illustrative, not actual company staff or premises.",
+    "output": "public/img/unique/sustainability-banner.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "ai-custom",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-787b3858-c2e4-4e75-a136-206a254d0656.png",
+    "prompt": "Use case: photorealistic-natural. Unique editorial Ccentrik SAP AI capability card: Indian software engineer studying a practical business process on a laptop beside a whiteboard with simple unlettered process shapes, no legible interface. Realistic photography, natural skin, subtle blue-white business palette, grounded human context, wide 3:2 composition, complete subject with room for responsive framing. No text, logos, watermark, robots, neon, or holograms. Illustrative scene, not real employees.",
+    "output": "public/img/unique/ai-custom.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "ai-joule",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-7286b475-76a1-451f-95b7-8b39b3ce9124.png",
+    "prompt": "Use case: photorealistic-natural. Unique editorial Ccentrik SAP AI capability card: Indian enterprise consultant helping a colleague use a laptop, conversational assistant concept with subtle blue screen, natural daylight. Realistic photography, natural skin, subtle blue-white business palette, grounded human context, wide 3:2 composition, complete subject with room for responsive framing. No text, logos, watermark, robots, neon, or holograms. Illustrative scene, not real employees.",
+    "output": "public/img/unique/ai-joule.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "ai-integrations",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-a9daf0e5-6337-44e4-bfbe-606995a0dfbb.png",
+    "prompt": "Use case: photorealistic-natural. Unique editorial Ccentrik SAP AI capability card: Enterprise network engineer checking cable connections and equipment in a tidy contemporary blue-lit data centre, realistic infrastructure. Realistic photography, natural skin, subtle blue-white business palette, grounded human context, wide 3:2 composition, complete subject with room for responsive framing. No text, logos, watermark, robots, neon, or holograms. Illustrative scene, not real employees.",
+    "output": "public/img/unique/ai-integrations.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "ai-cap",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-98c76003-10b2-46b6-aa95-f772491cdbf5.png",
+    "prompt": "Use case: photorealistic-natural. Unique editorial Ccentrik SAP AI capability card: Indian application developer pairing with a colleague at a bright desk, laptop and paper wireframes, clean architecture visible through glass. Realistic photography, natural skin, subtle blue-white business palette, grounded human context, wide 3:2 composition, complete subject with room for responsive framing. No text, logos, watermark, robots, neon, or holograms. Illustrative scene, not real employees.",
+    "output": "public/img/unique/ai-cap.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "ai-agents",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-15cc4349-401b-46ae-836f-e6cab1278734.png",
+    "prompt": "Use case: photorealistic-natural. Unique editorial Ccentrik SAP AI capability card: Indian operations professional reviewing a neat sequence of physical approval folders beside a laptop, human oversight of automated work. Realistic photography, natural skin, subtle blue-white business palette, grounded human context, wide 3:2 composition, complete subject with room for responsive framing. No text, logos, watermark, robots, neon, or holograms. Illustrative scene, not real employees.",
+    "output": "public/img/unique/ai-agents.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "ai-analytics",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-9adc737d-f47f-4ba0-8b6b-e7c5aec434ba.png",
+    "prompt": "Use case: photorealistic-natural. Unique editorial Ccentrik SAP AI capability card: Indian data analyst exploring charts on a large monitor, over-shoulder view of a coherent abstract business dashboard with no legible text. Realistic photography, natural skin, subtle blue-white business palette, grounded human context, wide 3:2 composition, complete subject with room for responsive framing. No text, logos, watermark, robots, neon, or holograms. Illustrative scene, not real employees.",
+    "output": "public/img/unique/ai-analytics.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "ai-adoption",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-36ec6112-904f-4565-8f8d-d9d503ce66dd.png",
+    "prompt": "Use case: photorealistic-natural. Unique editorial Ccentrik SAP AI capability card: A facilitator guiding a small group of Indian enterprise users in a hands-on laptop workshop in a welcoming training room. Realistic photography, natural skin, subtle blue-white business palette, grounded human context, wide 3:2 composition, complete subject with room for responsive framing. No text, logos, watermark, robots, neon, or holograms. Illustrative scene, not real employees.",
+    "output": "public/img/unique/ai-adoption.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "service-implementation",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-f309b964-fdb3-4511-8dce-e823545ec09a.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik SAP service detail hero (service-implementation). Indian SAP implementation team carefully planning an enterprise go-live around a large table with laptops and physical workflow cards. Candid realistic editorial photo, understated blue brand accents, natural believable people and light, wide 3:2 framing. No words, logos, watermarks, robots or holograms. Illustrative scene, not real staff or client premises.",
+    "output": "public/img/unique/service-implementation.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "service-migration",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-9bf9cdbd-b8e1-477d-92e7-41db2fe7d78c.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik SAP service detail hero (service-migration). Enterprise infrastructure specialist supervising a cloud migration in a contemporary server facility, foreground laptop and blue server racks. Candid realistic editorial photo, understated blue brand accents, natural believable people and light, wide 3:2 framing. No words, logos, watermarks, robots or holograms. Illustrative scene, not real staff or client premises.",
+    "output": "public/img/unique/service-migration.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "service-ams",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-3ce3dde4-2b79-4181-b9e6-36d5c9c6e98d.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik SAP service detail hero (service-ams). Indian support analyst in a calm application operations room reviewing system health on monitors, practical attentive human service. Candid realistic editorial photo, understated blue brand accents, natural believable people and light, wide 3:2 framing. No words, logos, watermarks, robots or holograms. Illustrative scene, not real staff or client premises.",
+    "output": "public/img/unique/service-ams.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "service-staff",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-1d3044fb-0d03-4eb2-857d-1e9cfcf76b72.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik SAP service detail hero (service-staff). Two Indian specialist enterprise consultants pairing at a laptop in a bright office, one explaining a technical sketch in a notebook. Candid realistic editorial photo, understated blue brand accents, natural believable people and light, wide 3:2 framing. No words, logos, watermarks, robots or holograms. Illustrative scene, not real staff or client premises.",
+    "output": "public/img/unique/service-staff.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "service-integrations",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-6a198e39-6dcd-4f2d-a9cd-ce40b529dfa1.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik SAP service detail hero (service-integrations). Technician connecting modular network equipment in a clean data centre, organised cables and blue-white light, connected enterprise concept. Candid realistic editorial photo, understated blue brand accents, natural believable people and light, wide 3:2 framing. No words, logos, watermarks, robots or holograms. Illustrative scene, not real staff or client premises.",
+    "output": "public/img/unique/service-integrations.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "service-transformation",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-dda48bbf-1316-4a6b-aa04-9cc59665d3a0.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik SAP service detail hero (service-transformation). Indian operations leader and developer reviewing a digital process at an industrial workspace, machines in background and tablet in foreground. Candid realistic editorial photo, understated blue brand accents, natural believable people and light, wide 3:2 framing. No words, logos, watermarks, robots or holograms. Illustrative scene, not real staff or client premises.",
+    "output": "public/img/unique/service-transformation.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "home-retail",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-e726a0ad-2894-4bff-ba40-8b29f1843686.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik industry editorial asset (home-retail). Retail operations manager checking stock with a tablet in a bright modern store, shelves and storefront in depth. Realistic professional photography, subtle blue accents, natural lighting, wide 3:2 framing, clear uncropped subject. No logos, text, watermark, holograms or invented business metrics. Illustrative industry scene, not an actual Ccentrik client.",
+    "output": "public/img/unique/home-retail.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "home-energy",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-f88f605c-1b3a-4d0d-abf2-5945e6700c49.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik industry editorial asset (home-energy). Utilities engineer inspecting solar installations at sunrise, clean power infrastructure across an expansive landscape. Realistic professional photography, subtle blue accents, natural lighting, wide 3:2 framing, clear uncropped subject. No logos, text, watermark, holograms or invented business metrics. Illustrative industry scene, not an actual Ccentrik client.",
+    "output": "public/img/unique/home-energy.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "home-chemicals",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-859df5d7-00a3-4536-9c48-f7b0d7eb1459.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik industry editorial asset (home-chemicals). Agricultural scientist checking young plants in a modern research greenhouse, chemistry and responsible crop production. Realistic professional photography, subtle blue accents, natural lighting, wide 3:2 framing, clear uncropped subject. No logos, text, watermark, holograms or invented business metrics. Illustrative industry scene, not an actual Ccentrik client.",
+    "output": "public/img/unique/home-chemicals.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "home-real-estate",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-632eae8c-c923-4b1f-88ff-2bed93620d8c.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik industry editorial asset (home-real-estate). Contemporary real estate project with glass office towers and construction planning in foreground, architectural street-level perspective. Realistic professional photography, subtle blue accents, natural lighting, wide 3:2 framing, clear uncropped subject. No logos, text, watermark, holograms or invented business metrics. Illustrative industry scene, not an actual Ccentrik client.",
+    "output": "public/img/unique/home-real-estate.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "home-manufacturing",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-579288b6-20e9-4dd7-8228-f438fe083afd.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik industry editorial asset (home-manufacturing). Indian industrial engineer checking precision machinery on a clean automotive manufacturing line. Realistic professional photography, subtle blue accents, natural lighting, wide 3:2 framing, clear uncropped subject. No logos, text, watermark, holograms or invented business metrics. Illustrative industry scene, not an actual Ccentrik client.",
+    "output": "public/img/unique/home-manufacturing.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "industry-chemicals",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-3c1a2f80-8343-4635-87f4-43f1d45e5316.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik industry editorial asset (industry-chemicals). Industrial chemical production facility with safe stainless steel process equipment, an engineer in proper protective clothing inspecting gauges. Realistic professional photography, subtle blue accents, natural lighting, wide 3:2 framing, clear uncropped subject. No logos, text, watermark, holograms or invented business metrics. Illustrative industry scene, not an actual Ccentrik client.",
+    "output": "public/img/unique/industry-chemicals.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "industries-hero",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-561c2d0d-d22c-40b4-8d08-df91d5676a61.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik industry editorial asset (industries-hero). Industrial engineer holding a tablet overlooking a large advanced manufacturing hall with organised production lines. Realistic professional photography, subtle blue accents, natural lighting, wide 3:2 framing, clear uncropped subject. No logos, text, watermark, holograms or invented business metrics. Illustrative industry scene, not an actual Ccentrik client.",
+    "output": "public/img/unique/industries-hero.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "overview-business",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-7b7846e4-db6f-4b6f-ac04-88b2036afd8d.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik website editorial image (overview-business). Low-angle contemporary office facade with blue glass and warm daylight, distinctive interlocking architectural forms. Natural believable high-end editorial photography, restrained blue-white palette, wide 3:2 composition, uncropped primary subject. No logos, readable text, watermark, robots or holograms. Illustrative only, not real staff or premises.",
+    "output": "public/img/unique/overview-business.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "overview-services",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-a5183118-97d6-4012-b21f-e31a4a654e17.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik website editorial image (overview-services). Tidy connected enterprise infrastructure room with rows of server racks, perspective from an open doorway. Natural believable high-end editorial photography, restrained blue-white palette, wide 3:2 composition, uncropped primary subject. No logos, readable text, watermark, robots or holograms. Illustrative only, not real staff or premises.",
+    "output": "public/img/unique/overview-services.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "overview-team",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-53abe051-9658-4a92-a0af-e9d5c0222225.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik website editorial image (overview-team). Three Indian consultants discussing a paper sketch and sharing ideas at a small bright office table. Natural believable high-end editorial photography, restrained blue-white palette, wide 3:2 composition, uncropped primary subject. No logos, readable text, watermark, robots or holograms. Illustrative only, not real staff or premises.",
+    "output": "public/img/unique/overview-team.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "overview-careers",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-54a2cfa6-8a8c-4d3a-bd39-880217248515.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik website editorial image (overview-careers). Young Indian technology consultant being mentored by a colleague over a notebook, hopeful natural workplace moment. Natural believable high-end editorial photography, restrained blue-white palette, wide 3:2 composition, uncropped primary subject. No logos, readable text, watermark, robots or holograms. Illustrative only, not real staff or premises.",
+    "output": "public/img/unique/overview-careers.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "services-banner",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-ab893b34-0ca6-47c2-824d-b58272d88f9f.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik website editorial image (services-banner). Wide symmetric perspective through a contemporary data centre with orderly server racks and soft blue daylight. Natural believable high-end editorial photography, restrained blue-white palette, wide 3:2 composition, uncropped primary subject. No logos, readable text, watermark, robots or holograms. Illustrative only, not real staff or premises.",
+    "output": "public/img/unique/services-banner.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "insights-hero",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-e193987e-8644-4e92-b362-fd96a5c7d1b1.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik website editorial image (insights-hero). Indian business analyst making a thoughtful note while reviewing a chart on a laptop in a light-filled workspace. Natural believable high-end editorial photography, restrained blue-white palette, wide 3:2 composition, uncropped primary subject. No logos, readable text, watermark, robots or holograms. Illustrative only, not real staff or premises.",
+    "output": "public/img/unique/insights-hero.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "product-sustainability",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-061283cc-9cdd-49e8-b8aa-98984836edd2.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik website editorial image (product-sustainability). Paperless workflow in a quiet contemporary office, tablet and plant on desk with blue glass office background, no paper stacks. Natural believable high-end editorial photography, restrained blue-white palette, wide 3:2 composition, uncropped primary subject. No logos, readable text, watermark, robots or holograms. Illustrative only, not real staff or premises.",
+    "output": "public/img/unique/product-sustainability.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "home-insight-finance",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-66508f5e-bb73-433d-a555-6044a9e13efa.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial story image (home-insight-finance). A contemporary real estate office tower reflected in a shallow landscaped pool, morning architectural photography. Natural high quality photography, understated blue and green accents, wide 3:2 image, complete primary subject. No legible text, logos or watermark. Illustrative, not actual Ccentrik people, events or case study evidence.",
+    "output": "public/img/unique/home-insight-finance.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "home-insight-growth",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-dd863972-d98f-4ebf-8f26-8dbdbd970ad7.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial story image (home-insight-growth). Close-up of a young sapling being gently planted in rich earth by hands, soft green natural background. Natural high quality photography, understated blue and green accents, wide 3:2 image, complete primary subject. No legible text, logos or watermark. Illustrative, not actual Ccentrik people, events or case study evidence.",
+    "output": "public/img/unique/home-insight-growth.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "home-insight-automation",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-3ad78e24-c433-4ba4-b421-2a3366e2ceae.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial story image (home-insight-automation). Clean blue-and-white physical illustration of connected document trays and approval stages, tactile editorial still life. Natural high quality photography, understated blue and green accents, wide 3:2 image, complete primary subject. No legible text, logos or watermark. Illustrative, not actual Ccentrik people, events or case study evidence.",
+    "output": "public/img/unique/home-insight-automation.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "home-insight-innovation",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-47173b51-f36a-4206-8495-95843d45c296.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial story image (home-insight-innovation). Indian tricolour flying beside contemporary enterprise architecture in clear morning light, respectful editorial scene. Natural high quality photography, understated blue and green accents, wide 3:2 image, complete primary subject. No legible text, logos or watermark. Illustrative, not actual Ccentrik people, events or case study evidence.",
+    "output": "public/img/unique/home-insight-innovation.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "article-finance",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-ca46eef3-2723-49e8-85d1-523793e835c5.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial story image (article-finance). Indian finance professional reviewing project cost information on a laptop with a real estate development visible through a window. Natural high quality photography, understated blue and green accents, wide 3:2 image, complete primary subject. No legible text, logos or watermark. Illustrative, not actual Ccentrik people, events or case study evidence.",
+    "output": "public/img/unique/article-finance.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "article-growth",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-edca3e2f-ebf5-44b5-9f45-770739ff4506.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial story image (article-growth). A small group of volunteers caring for young trees in a green park, thoughtful community stewardship, no company identity. Natural high quality photography, understated blue and green accents, wide 3:2 image, complete primary subject. No legible text, logos or watermark. Illustrative, not actual Ccentrik people, events or case study evidence.",
+    "output": "public/img/unique/article-growth.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "article-automation",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-d1ca3811-ccbe-4c56-89ab-58b2b0abc75a.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial story image (article-automation). An operations specialist reviewing digital approvals on a tablet beside organised folders in a bright office. Natural high quality photography, understated blue and green accents, wide 3:2 image, complete primary subject. No legible text, logos or watermark. Illustrative, not actual Ccentrik people, events or case study evidence.",
+    "output": "public/img/unique/article-automation.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "article-innovation",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-859651b8-43b6-4532-970d-89676a2161cb.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial story image (article-innovation). Indian technology professional looking across a contemporary city campus with an Indian flag in the distance, reflective innovation theme. Natural high quality photography, understated blue and green accents, wide 3:2 image, complete primary subject. No legible text, logos or watermark. Illustrative, not actual Ccentrik people, events or case study evidence.",
+    "output": "public/img/unique/article-innovation.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "sellora-list-leads",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-191b85d7-534d-4201-afbb-ced14536a0ec.png",
+    "prompt": "Use case: stylized-concept. Unique Ccentrik business software product listing illustration (sellora-list-leads). A friendly polished 3D Indian sales professional in a blue shirt organising blank customer profile cards around a laptop, a small plant, sales relationship concept. High quality tactile 3D illustration with soft materials, pale blue studio environment, deep blue and white brand palette, gentle shadows, rounded human features, clean restrained composition, 3:2 landscape with complete subjects. No text, logos, watermark, gradients with glows or robots. Illustration, no real product screenshot claims.",
+    "output": "public/img/unique/sellora-list-leads.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "sellora-list-deals",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-f58619a3-4054-4f69-97db-828d7eb1eb9c.png",
+    "prompt": "Use case: stylized-concept. Unique Ccentrik business software product listing illustration (sellora-list-deals). Two friendly polished 3D Indian business people having a successful sales conversation beside a laptop and a simple blue ascending pipeline motif. High quality tactile 3D illustration with soft materials, pale blue studio environment, deep blue and white brand palette, gentle shadows, rounded human features, clean restrained composition, 3:2 landscape with complete subjects. No text, logos, watermark, gradients with glows or robots. Illustration, no real product screenshot claims.",
+    "output": "public/img/unique/sellora-list-deals.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "resolved-list-request",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-a72d3717-87c9-438c-844b-da7fe2ea4e6e.png",
+    "prompt": "Use case: stylized-concept. Unique Ccentrik business software product listing illustration (resolved-list-request). Friendly polished 3D Indian IT service professional organising blue service ticket cards beside a laptop, a subtle clock and neat task tray. High quality tactile 3D illustration with soft materials, pale blue studio environment, deep blue and white brand palette, gentle shadows, rounded human features, clean restrained composition, 3:2 landscape with complete subjects. No text, logos, watermark, gradients with glows or robots. Illustration, no real product screenshot claims.",
+    "output": "public/img/unique/resolved-list-request.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "resolved-list-resolve",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-f11b0cd2-eae6-49ff-a730-9eec794ffdf6.png",
+    "prompt": "Use case: stylized-concept. Unique Ccentrik business software product listing illustration (resolved-list-resolve). Two friendly polished 3D Indian IT colleagues working together on a laptop beside a blue checkmark and a small knowledge notebook. High quality tactile 3D illustration with soft materials, pale blue studio environment, deep blue and white brand palette, gentle shadows, rounded human features, clean restrained composition, 3:2 landscape with complete subjects. No text, logos, watermark, gradients with glows or robots. Illustration, no real product screenshot claims.",
+    "output": "public/img/unique/resolved-list-resolve.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "team-banner",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-e335613a-c47c-49ad-ab6f-229875a0d5bd.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial asset (team-banner). Light-filled blue glass architectural corridor opening into a welcoming contemporary workspace, warm natural daylight. Natural realistic photography, blue-white and green brand accents, wide 3:2 framing, full primary subject. No text, logos, watermarks or holograms. Clearly illustrative concept, not company event evidence.",
+    "output": "public/img/unique/team-banner.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "industry-real-estate",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-a5f7a8c4-4ade-4a87-9e35-0d7d881fe413.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial asset (industry-real-estate). Modern mixed-use real estate development with elegant glass towers and landscaped public space, detailed street level architecture photography. Natural realistic photography, blue-white and green brand accents, wide 3:2 framing, full primary subject. No text, logos, watermarks or holograms. Clearly illustrative concept, not company event evidence.",
+    "output": "public/img/unique/industry-real-estate.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "pillar-card-people",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-c994fab8-e378-49ad-8c9b-28388cbc8f63.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial asset (pillar-card-people). A calm welcoming workplace wellness setting with a green plant and a dental mirror beside a simple blue health folder, no people, illustrative preventive care concept. Natural realistic photography, blue-white and green brand accents, wide 3:2 framing, full primary subject. No text, logos, watermarks or holograms. Clearly illustrative concept, not company event evidence.",
+    "output": "public/img/unique/pillar-card-people.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "pillar-card-planet",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-ec181919-d4e8-4c83-8ca9-1d16d7a3a1c7.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial asset (pillar-card-planet). Young native tree sapling in rich soil with lush green countryside behind it, careful natural editorial close-up. Natural realistic photography, blue-white and green brand accents, wide 3:2 framing, full primary subject. No text, logos, watermarks or holograms. Clearly illustrative concept, not company event evidence.",
+    "output": "public/img/unique/pillar-card-planet.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  },
+  {
+    "name": "pillar-card-product",
+    "source": "C:\\Users\\Admin\\.codex\\generated_images\\01a2792a-f56f-7473-abeb-b08f642c0514\\exec-641617af-c9b3-4e16-a744-9429fdadf9fe.png",
+    "prompt": "Use case: photorealistic-natural. Unique Ccentrik editorial asset (pillar-card-product). A tablet on a clean blue-white desk showing abstract unlettered workflow shapes beside a small plant, responsible paperless business concept. Natural realistic photography, blue-white and green brand accents, wide 3:2 framing, full primary subject. No text, logos, watermarks or holograms. Clearly illustrative concept, not company event evidence.",
+    "output": "public/img/unique/pillar-card-product.webp",
+    "generator": "built-in image_gen",
+    "illustrative": true
+  }
+]

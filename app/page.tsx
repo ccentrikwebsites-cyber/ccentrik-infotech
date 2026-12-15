@@ -1,3 +1,5 @@
+import { pageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import AIFocus from "@/components/AIFocus";
@@ -12,11 +14,13 @@ import Clients from "@/components/Clients";
 import ImageBanner from "@/components/ImageBanner";
 import Footer from "@/components/Footer";
 
+export const metadata = pageMetadata("/");
+
 export default function Home() {
   return (
     <>
       <Header />
-      <main>
+      <main><StructuredData path="/" />
         {/* 1. Hero (video + slide-up AI chatbot) */}
         <Hero />
         <Clients />

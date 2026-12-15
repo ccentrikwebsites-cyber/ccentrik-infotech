@@ -351,7 +351,7 @@ button:disabled { cursor: default; }
 @media (prefers-reduced-motion: reduce) { .belt-face { transition: none; } }
 
 /* Native horizontal browsing on small screens, short viewports and reduced motion. */
-@media (max-width: 767px), (max-height: 639px), (prefers-reduced-motion: reduce) {
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .content-rail .rail-stage { position: relative; height: auto; padding-block: 64px 40px; }
   .content-rail .rail-view { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; }
   .content-rail .rail-track { padding-inline: 20px; gap: 16px; }

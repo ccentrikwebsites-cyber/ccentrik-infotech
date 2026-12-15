@@ -1,3 +1,6 @@
+import { serviceHeroImages, uniqueImage } from "@/lib/editorial-images";
+import { pageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/StructuredData";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,9 +11,8 @@ import { getDetail } from "@/lib/serviceNav";
 type P={params:Promise<{slug:string}>};
 export const dynamicParams=false;
 export const generateStaticParams=()=>services.map(s=>({slug:s.slug}));
-export async function generateMetadata({params}:P):Promise<Metadata>{const {slug}=await params;const s=services.find(x=>x.slug===slug);return {title:`${s?.title??"Service"} | Ccentrik`,description:s?.intro};}
-const photos:Record<string,string>={implementation:"intelligent-manufacturing","upgrades-and-migration":"cloud-infrastructure",ams:"data-insights","tm-staff-augmentation":"people-collaboration","system-integrations":"cloud-applications","business-digital-transformation":"ai-human"};
-export default async function Page({params}:P){const {slug}=await params;const s=services.find(x=>x.slug===slug);if(!s)notFound();const d=getDetail(slug);return <PageShell><PageHero eyebrow="What we do" title={s.title} text={s.intro} img={`/img/premium/${photos[slug]}.webp`} actions={<><Link href="/contact-us" className="button-primary">Discuss your requirements</Link><a href="#scope" className="button-secondary">Explore the scope</a></>}/>
+export async function generateMetadata({params}:P):Promise<Metadata>{const {slug}=await params;return pageMetadata(`/services/${slug}`);}
+export default async function Page({params}:P){const {slug}=await params;const s=services.find(x=>x.slug===slug);if(!s)notFound();const d=getDetail(slug);return <PageShell><StructuredData path={`/services/${slug}`} /><PageHero eyebrow="What we do" title={s.title} text={s.intro} img={uniqueImage(serviceHeroImages[slug])} actions={<><Link href="/contact-us" className="button-primary">Discuss your requirements</Link><a href="#scope" className="button-secondary">Explore the scope</a></>}/>
 <div id="scope" className="product-page-anchor"><Section title="Built around your business." sub="Agree the priorities first, then shape the work around your systems, people and delivery needs."><div className="product-benefits">{s.points.map(t=><div key={t}><span aria-hidden>↗</span><h3>{t}</h3></div>)}</div></Section></div>
 <Section title="Where our team helps." tint><Principles items={d.features}/></Section>
 <Section title="A clear path through delivery."><ol className="product-process">{[["Assess","Understand the current landscape, key dependencies and business priorities."],["Define","Agree the scope, responsibilities, acceptance criteria and delivery plan."],["Work together","Deliver in agreed stages with testing, regular reviews and clear decisions."],["Hand over & improve","Document the solution, support adoption and agree the next improvements."]].map(([t,b],i)=><li key={t}><span className="product-process-number">0{i+1}</span><h3>{t}</h3><p>{b}</p></li>)}</ol></Section>

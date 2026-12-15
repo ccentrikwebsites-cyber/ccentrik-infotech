@@ -4,12 +4,9 @@
 import { useEffect, useRef, useState } from "react";
 import { timeline } from "@/lib/content";
 
-// 2020–2025 come from lib/content.ts. 2026–2027 are roadmap placeholders.
-// TODO: replace the two roadmap entries with Ccentrik's real goals.
+// Keep this saved journey aligned with the company timeline.
 const MILESTONES: { year: string; text: string; future?: boolean }[] = [
   ...timeline.map(([year, text]) => ({ year, text })),
-  { year: "2026", text: "We adopted Joule BTP CAP services, building intelligent, cloud-native SAP solutions on SAP Business Technology Platform." },
-  { year: "2027", text: "Our vision is the Smarter Side: delivering smart, AI-powered solutions that help industries work smarter." },
 ];
 const N = MILESTONES.length;
 const G0 = 0.06, G1 = 0.94;

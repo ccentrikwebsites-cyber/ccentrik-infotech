@@ -1,0 +1,28 @@
+.careers-life-banner .image-banner { min-height: clamp(420px, 39vw, 560px); }
+.careers-life-banner .image-banner-photo { object-position: 65% center; }
+.careers-life-banner .image-banner-content h2 { max-width: 570px; }
+.careers-life-banner .image-banner-content p { max-width: 430px; }
+.careers-stories { display: grid; gap: clamp(48px, 7vw, 96px); }
+.careers-story { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(32px, 6vw, 80px); }
+.careers-story > * { min-width: 0; }
+.careers-story-photo { overflow: hidden; aspect-ratio: 16 / 10; border-radius: 14px; background: #edf3f8; }
+.careers-story-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.careers-story-copy h3 { margin-top: 14px; font-size: clamp(28px, 3vw, 40px); line-height: 1.2; font-weight: 700; color: var(--color-heading); text-wrap: balance; }
+.careers-story-copy > p:last-child { margin-top: 22px; max-width: 460px; color: var(--color-copy); font-size: 16px; line-height: 1.8; }
+@media (min-width: 901px) {
+  .careers-story:nth-child(even) { grid-template-columns: 1fr 1.12fr; }
+  .careers-story:nth-child(even) .careers-story-photo { grid-column: 2; grid-row: 1; }
+  .careers-story:nth-child(even) .careers-story-copy { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 900px) {
+  .careers-story { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .careers-story-copy > p:last-child { max-width: 650px; margin-top: 16px; }
+}
+@media (max-width: 600px) {
+  .careers-life-banner .image-banner { align-items: flex-end; min-height: 620px; }
+  .careers-life-banner .image-banner-photo { object-position: 66% center; }
+  .careers-life-banner .image-banner-shade { background: linear-gradient(0deg, #041b33f5, #041b33ce 30%, #041b3340 65%, #041b3310); }
+  .careers-life-banner .image-banner-content { padding-block: 160px 36px; }
+  .careers-story-copy h3 { font-size: clamp(27px, 7.5vw, 34px); }
+  .careers-story-copy > p:last-child { font-size: 15px; }
+}

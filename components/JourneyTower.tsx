@@ -135,9 +135,11 @@ export default function JourneyTower() {
     if (Math.abs(top) > 0.5) window.scrollTo({ top: window.scrollY + top, behavior: "instant" });
   }, []);
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 901px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)");
     let inputAt = -Infinity; // only a real scroll locks, so menu / anchor jumps can pass through
     let prev = sectionRef.current!.getBoundingClientRect().top;
     const lock = () => {
+      if (!desktop.matches) return;
       armed.current = false;
       holding.current = true;
       snap();
@@ -146,6 +148,7 @@ export default function JourneyTower() {
     const mark = () => { inputAt = performance.now(); };
     // catch the wheel step that would reach the section, before the page can overshoot it
     const onWheel = (e: WheelEvent) => {
+      if (!desktop.matches) return;
       mark();
       if (!armed.current || e.ctrlKey) return;
       const top = sectionRef.current!.getBoundingClientRect().top;
@@ -158,6 +161,7 @@ export default function JourneyTower() {
     };
     // touch, keyboard and scrollbar
     const onScroll = () => {
+      if (!desktop.matches) return;
       const top = sectionRef.current!.getBoundingClientRect().top;
       const near = Math.abs(top) < window.innerHeight * 0.35;
       const crossed = prev * top < 0;
@@ -175,12 +179,14 @@ export default function JourneyTower() {
       setLocked(false);
     };
     window.addEventListener("back-to-top", onJump);
+    desktop.addEventListener("change", onJump);
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("touchmove", mark, { passive: true });
     window.addEventListener("keydown", mark);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("back-to-top", onJump);
+      desktop.removeEventListener("change", onJump);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchmove", mark);
       window.removeEventListener("keydown", mark);

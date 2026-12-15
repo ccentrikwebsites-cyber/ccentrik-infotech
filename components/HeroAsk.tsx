@@ -75,7 +75,7 @@ export default function HeroAsk() {
   return (
     <>
       <button type="button" onClick={open} aria-label="Chat with Aayra"
-        className="absolute -top-16 left-1/2 z-10 -translate-x-1/2 rounded-full transition hover:scale-105">
+        className="absolute top-0 left-1/2 z-10 -translate-x-1/2 rounded-full transition hover:scale-105">
         <AayraAvatar state={mood} className="h-20 w-20 shadow-md ring-4 ring-white" />
         <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-brand px-2.5 py-0.5 text-[11px] font-semibold text-white shadow">Aayra</span>
       </button>

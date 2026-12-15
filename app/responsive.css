@@ -1,0 +1,189 @@
+/* Shared page content adapts to both viewport width and height. */
+.site-page :is(.site-page-hero-grid, .editorial-split, .velo-detail-content-grid, .sellora-team) > * { min-width: 0; }
+.site-page :is(h1, h2, h3, p, a) { overflow-wrap: break-word; }
+.site-page img { max-width: 100%; }
+.site-page .site-section { padding-block: clamp(36px, min(7vw, 7svh), 88px); }
+.site-page .site-cta { padding-block: clamp(40px, 8svh, 80px); }
+.site-page .sellora-banner-art { max-height: min(62svh, 440px); object-fit: contain; }
+.site-page .sellora-banner-copy { padding-block: clamp(24px, 5svh, 48px); }
+.site-page .sellora-banner-connect .sellora-banner-copy { padding-block: clamp(24px, 5svh, 48px); }
+
+@media (min-width: 901px) and (max-height: 800px) {
+  .home-hero { padding-block: 120px 36px; }
+  .home-hero .hero-headline { font-size: clamp(38px, 8svh, 60px); }
+  .home-hero > .site-container > .hero-ask { margin-top: clamp(24px, 4svh, 32px); }
+  .home-hero > .site-container + .site-container { margin-top: 28px; }
+  .site-page .site-page-hero { padding-top: clamp(112px, 17svh, 144px); }
+  .site-page .site-page-hero-grid { gap: 32px; padding-bottom: clamp(24px, 5svh, 44px); }
+  .site-page .site-page-hero .hero-headline { font-size: clamp(36px, 7svh, 56px); }
+  .site-page .site-page-image { max-height: 48svh; }
+  .site-page .site-page-lead { margin-top: 18px; font-size: 15px; }
+  .site-page .products-banner { padding-block: 120px 32px; }
+  .site-page .products-banner-copy { padding-block: 0; }
+  .site-page .products-banner-copy h1 { font-size: clamp(36px, 7svh, 54px); }
+  .site-page .products-banner-label { margin-bottom: 18px; }
+  .site-page .products-banner-description { margin-top: 18px; font-size: 15px; }
+  .site-page .products-banner-actions { margin-top: 22px; }
+  .site-page .products-banner-visual { max-height: 48svh; }
+  .site-page .sellora-intro { padding-top: 112px; padding-bottom: 28px; }
+  .site-page .sellora-intro-row { margin-block: 18px 26px; }
+  .site-page.sellora-page h1 { font-size: clamp(36px, 7svh, 54px); }
+  .site-page .sellora-banner .sellora-banner-copy > :is(h2,h3) { font-size: clamp(28px, 5.5svh, 40px); }
+  .site-page .velo-detail-hero { padding-top: 112px; }
+  .site-page .velo-detail-hero-grid { padding-block: 28px; }
+  .site-page .velo-detail-section { padding-block: clamp(36px, 7svh, 64px); }
+}
+@media (max-width: 760px) {
+  .photo-rail .photo-card { height: min(440px, 65svh); }
+  .site-page .sellora-banner-art { max-height: min(36svh, 300px); }
+  .site-page .sellora-banner-copy, .site-page .sellora-banner-connect .sellora-banner-copy { padding: 26px 24px 8px; }
+  .site-page .sellora-banner .sellora-banner-copy > :is(h2,h3) { font-size: clamp(27px, 7vw, 34px); }
+  .site-page .sellora-banner-copy ul { margin-block: 18px 22px; }
+}
+@media (max-width: 480px) {
+  .site-container { padding-inline: 20px; }
+  .site-page .site-cta-content { gap: 24px; }
+  .site-page .section-title { font-size: clamp(28px, 8vw, 36px); }
+  .site-page .sellora-intro-row { gap: 18px; }
+}
+
+/* Keep the desktop composition; small screens use the normal page flow. */
+.globe-stats { display: contents; }
+.product-manual-controls { display: none; }
+:where(main, footer) :is(h1, h2, h3, p, a, address) { overflow-wrap: anywhere; }
+:where(.site-container, .site-section) > :is(.grid, .flex) > * { min-width: 0; }
+
+@media (max-width: 900px) {
+  html { scroll-padding-top: 96px; }
+  .site-container { padding-inline: clamp(20px, 4vw, 32px); }
+  .site-page .site-page-hero { padding-top: 124px; }
+  .site-page .site-page-hero-grid { gap: 28px; padding-bottom: 32px; }
+  .site-page .site-page-hero-grid.has-visual { grid-template-columns: minmax(0, 1fr); }
+  .site-page .site-page-image { width: 100%; }
+  .site-page .site-page-lead { margin-top: 20px; }
+  .site-page .site-section-heading { margin-bottom: 28px; }
+  .site-page :is(.editorial-split, .product-dashboard-story, .velo-detail-content-grid, .products-banner-grid, .sellora-team) { grid-template-columns: minmax(0, 1fr); }
+  .site-page :is(.editorial-split, .product-dashboard-story) { gap: 28px; }
+  :is(.site-page, #enquiry, .home-hero) :is(input:not([type="checkbox"]), select, textarea) { min-width: 0; max-width: 100%; font-size: 16px; }
+  :is(.site-page, #enquiry) form > label { min-width: 0; }
+  :is(.site-page, #enquiry) input[type="checkbox"] { flex-shrink: 0; }
+  .page-scroll-reveal { opacity: 1; translate: none; transition: none; }
+
+  .globe-reach { height: auto !important; }
+  .globe-reach .globe-stage { position: relative; height: auto; padding-block: 0 48px; }
+  .globe-stage > div:first-child { padding-top: 48px; }
+  .globe-stage .globe-visual { position: relative; bottom: auto; left: auto; width: min(100%, 380px); height: auto; aspect-ratio: 1; margin: 12px auto 0; }
+  .globe-stage .globe-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding-inline: clamp(20px, 4vw, 32px); }
+  .globe-stats > div { position: static; min-height: 140px; padding: 22px 8px; border-radius: 18px; box-shadow: none; }
+  .globe-stats > div > div { padding-inline: 0; }
+  .globe-stats span:last-child { font-size: 12px; line-height: 1.5; }
+  .globe-stage > div:last-child { position: static; display: block; margin-top: 24px; }
+
+  /* Leave room for navigation while the journey stays embedded in the page. */
+  .jt { scroll-margin-top: 96px; }
+  .jt [aria-label="Breadcrumb"] { flex-wrap: wrap; border-radius: 18px; }
+  .jt [data-spot] > span { max-width: min(240px, 75vw); }
+  .jt [data-spot] > span > span:last-child { white-space: normal; }
+}
+
+/* Phone-specific card sizes and controls. */
+@media (max-width: 767px) {
+  /* Each card rail moves only after a swipe, a key press or a button press. */
+  .product-collection { padding-block: 56px; }
+  .showcase-heading > div { display: block; }
+  .showcase-heading > div > p { margin-top: 18px; }
+  .product-manual .product-card-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    grid-template-columns: none;
+    align-items: start;
+    gap: 20px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 16px;
+  }
+  .product-manual .showcase-card { min-width: 0; scroll-snap-align: start; }
+  .product-manual-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 12px; }
+  .product-manual-controls > p { max-width: 190px; font-size: 12px; line-height: 1.6; color: var(--color-copy); }
+  .product-manual-controls button { width: 44px; height: 44px; flex-shrink: 0; }
+  .content-rail .rail-view { scroll-padding-inline: clamp(20px, 4vw, 32px); scrollbar-width: none; }
+  .photo-rail .rail-track { padding-inline: clamp(20px, 4vw, 32px); }
+  .photo-rail .photo-card { width: min(82vw, 390px); height: clamp(300px, 56svh, 440px); }
+  .photo-rail-buttons button { width: 44px; height: 44px; }
+  :is(.photo-card-image, .image-banner-photo, .velo-campaign-art, .sellora-banner-art) { animation: none; }
+  .clients-section .belt { overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; mask-image: none; -webkit-mask-image: none; }
+  .clients-section .belt-track { animation: none; padding-inline: 20px; }
+  .clients-section .belt-track > [aria-hidden="true"] { display: none; }
+  .clients-section .belt-card { scroll-snap-align: start; }
+  .clients-section .belt-card:hover .belt-face { transform: none; }
+
+}
+
+
+@media (max-width: 600px) {
+  header > .site-container { min-height: 80px; gap: 12px; }
+  #site-menu { padding: 24px 20px max(24px, env(safe-area-inset-bottom)); }
+  .home-hero { padding-top: 120px; padding-bottom: 40px; }
+  .home-hero .hero-headline { font-size: clamp(32px, 8.8vw, 46px); }
+  .home-hero .ai-card-inner { padding-inline: 16px; }
+  .home-hero .hero-service-card { animation: none !important; opacity: 1; }
+  .site-page .site-page-hero { padding-top: 112px; }
+  .site-page .site-page-hero .hero-headline { font-size: clamp(30px, 8.5vw, 42px); line-height: 1.14; }
+  .site-page.sellora-page h1, .site-page.velo-detail h1 { font-size: clamp(32px, 8.8vw, 42px); }
+  .site-page .products-banner-copy h1 { font-size: clamp(32px, 8.8vw, 44px); }
+  .site-page :is(.product-story-actions, .products-banner-actions, .sellora-story-nav) { gap: 12px 18px; }
+  .site-page .sellora-story-nav { flex-wrap: wrap; }
+  .site-page .sellora-story-nav span { display: none; }
+  .site-page .button-primary, .site-page .button-secondary { max-width: 100%; padding-inline: 20px; text-align: center; }
+  .site-page :is(.principle-grid, .company-timeline, .industry-facts, .product-benefits, .product-process, .product-feature-grid, .product-related) { grid-template-columns: minmax(0, 1fr); }
+  .site-page :is(.velo-campaign-copy, .sellora-banner-copy, .sellora-banner-connect .sellora-banner-copy) { padding-inline: 20px; }
+  .site-page .velo-detail-workflow > li { grid-template-columns: 20px minmax(0, 1fr); }
+  .product-manual .showcase-card { grid-template-columns: minmax(0, 1fr); }
+  .product-manual .showcase-card-copy { padding: 24px 20px 20px; }
+  .product-manual .product-workspace { padding-inline: 14px; }
+  .product-manual .workspace-heading { gap: 12px; }
+  .product-manual .workspace-heading h4 { font-size: clamp(22px, 6.2vw, 28px); }
+  .product-manual .showcase-capabilities { padding-inline: 20px; }
+  .company-overview .company-overview-grid { grid-template-columns: minmax(0, 1fr); }
+  .image-banner .image-banner-content { padding-block: 48px; }
+  .image-banner .image-banner-content h2 { font-size: clamp(30px, 8vw, 40px); }
+  .image-banner-link { max-width: 100%; gap: 18px; }
+  .jt [aria-label="Breadcrumb"] { padding-inline: 12px; gap: 6px; }
+  .jt [aria-label="Breadcrumb"] + div { gap: 6px; }
+  .jt [aria-label="Breadcrumb"] + div > button { padding-inline: 14px; }
+  .jt .jt-hint { max-width: calc(100% - 40px); width: max-content; white-space: normal; text-align: center; font-size: 12px; }
+  .jt .jt-story { --story-left: 20px; right: 20px; }
+  .jt .jt-story-title { font-size: clamp(27px, 7.5vw, 36px); }
+  .jt .jt-story [role="group"] { flex-wrap: wrap; }
+  .jt [aria-label="Journey timeline"] button { min-height: 44px; }
+  footer > .site-container { gap: 28px; }
+  footer a { overflow-wrap: anywhere; }
+  .chat-bloom, .chat-burst { height: 100dvh; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  :is(.chat-bloom, .chat-burst) textarea { min-width: 0; font-size: 16px; }
+  :is(.chat-bloom, .chat-burst) .whitespace-pre-wrap { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 360px) {
+  .site-container { padding-inline: 16px; }
+  header > .site-container { gap: 8px; }
+  header .brand-logo > span { height: 40px; }
+  header .button-primary { padding-inline: 12px !important; }
+  .product-manual-controls { gap: 10px; }
+  .product-manual-controls > p { max-width: 145px; }
+  .globe-stats { gap: 12px; }
+}
+
+/* Hide native horizontal bars while keeping swipe and arrow controls usable. */
+:is(.content-rail .rail-view, .product-card-list, .clients-section .belt) { scrollbar-width: none; }
+:is(.content-rail .rail-view, .product-card-list, .clients-section .belt)::-webkit-scrollbar { display: none; }
+
+@media (min-width: 768px) and (max-height: 639px) {
+  .content-rail .rail-stage { padding-top: 24px; }
+  .photo-rail .photo-card { height: max(160px, calc(100svh - 245px)); min-height: 0; }
+  .photo-rail .rail-track { padding-block: 20px; }
+  .photo-rail .photo-card-caption { min-height: 58px; padding: 14px 16px; }
+  .photo-rail-controls { padding-bottom: 12px; }
+}
