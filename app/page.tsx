@@ -32,7 +32,7 @@ export default function Home() {
         {/* 7. Industries we serve */}
         <IndustriesStrip />
         <ImageBanner image="/img/premium/connected-progress.webp" alt="Blue and white light trails winding through a mountain landscape" title="A clearer path to what comes next." text="From SAP foundations to AI and connected applications, build your next chapter with a team that understands your business." href="/our-services" label="Explore our expertise" />
-        {/* Our Journey: tower → 360° halls → year rooms (lib/journeyTower.ts) */}
+        {/* Our Journey */}
         <JourneyTower />
         {/* 8. Insights */}
         <InsightsGrid />

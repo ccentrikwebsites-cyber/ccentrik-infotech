@@ -188,7 +188,6 @@
   .photo-rail-controls { padding-bottom: 12px; }
 }
 .chat-avatar { width: min(28dvh, 18rem); height: min(28dvh, 18rem); }
-.jt[data-locked="true"] { touch-action: none; overscroll-behavior: contain; }
 @media (max-width: 900px) {
   .chat-avatar { width: clamp(48px, 12dvh, 96px); height: clamp(48px, 12dvh, 96px); }
   .jt { height: 100svh; min-height: 0; }
@@ -211,9 +210,6 @@
   .jt-mobile-floors > button, .jt-mobile-years > button { padding-block: 8px; }
   .jt > div:has(> h2) { padding-top: 64px; }
   .jt > div:has(> h2) h2 { font-size: 24px; max-width: 65%; }
-}
-@media (max-width: 900px) {
-  body:has(.jt[data-locked="true"]) header { visibility: hidden; pointer-events: none; }
 }
 @media (max-width: 900px) {
   .jt-mobile-story-shade { height: calc(70svh + 80px); background: linear-gradient(to top, rgba(255,255,255,.98) 0%, rgba(255,255,255,.95) 75%, transparent 100%); }

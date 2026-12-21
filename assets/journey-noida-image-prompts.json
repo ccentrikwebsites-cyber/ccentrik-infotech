@@ -1,0 +1,17 @@
+{
+  "tool": "Built-in image_gen",
+  "created": "2026-12-21",
+  "disclosure": "AI-created Noida-inspired architectural scenes; not documentary photos of Ccentrik premises.",
+  "images": [
+    {
+      "path": "public/journey/noida/noida-morning.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: premium corporate website Our Journey full-screen background, wide landscape 16:9 high resolution. Create a fresh photorealistic editorial architectural image inspired by contemporary Noida, Uttar Pradesh, India: modern mid-rise and tall glass office towers along a broad tree-lined boulevard, subtle authentic Delhi NCR urban context, clean sidewalks, small naturally occurring Indian cars, mature trees. Camera from an elevated terrace, NOT aerial or drone, strong human architectural photography feel, warm natural early morning sun, pale blue sky, subtle realistic atmospheric depth. Main office architecture composed in central and right two thirds with open pale sky in top left for dark text. Refined natural colours, realistic glass, crisp material detail, no exaggerated futuristic architecture, no dramatic orange colour grading. No text, logos, watermark, no fabricated company branding. This is an AI-created Noida-inspired scene, not documentary evidence of a specific company office."
+    },
+    {
+      "path": "public/journey/noida/noida-terrace.webp",
+      "prompt": "Use case: photorealistic-natural. Asset type: high quality website full-screen wide 16:9 landscape photograph. Create an original photorealistic Noida-inspired urban architectural scene, Uttar Pradesh India. Eye-level perspective from a landscaped pedestrian terrace overlooking modern glass business district towers, subtle elevated metro viaduct in middle distance, native trees and palms, believable Indian streetscape and a few small cars. Calm fresh late afternoon daylight, natural pale sky with wispy clouds, finely detailed stone and glass, restrained premium editorial travel photography, realistic urban scale. Architecture mainly across centre and right, open light sky at upper left for a dark heading, no aerial or drone perspective. Different view to a morning boulevard, with greenery and urban life. No legible signs, no text, no logos, no watermark. AI-created Noida-inspired visual, not a documentary photo of a real company's premises."
+    }
+  ],
+  "webpQuality": 92,
+  "dimensions": "1672x941"
+}

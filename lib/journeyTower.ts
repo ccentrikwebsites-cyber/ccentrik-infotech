@@ -37,7 +37,10 @@ export const SUBTITLE = "From a coffee-shop conversation in 2020 to intelligent 
 export const CLOSING = "Every year, one goal: better outcomes for clients.";
 export const CTA = { label: "Partner with Ccentrik", href: "/contact-us" };
 
-export const TOWER = { video: "/journey/hero.mp4", poster: "/journey/hero-poster.jpg", left: 35, width: 30 };
+export const JOURNEY_IMAGE = {
+  src: "/journey/noida/noida-morning.webp",
+  alt: "Glass office buildings and a tree-lined boulevard in morning light",
+};
 
 export const ACTS: Act[] = [
   {
