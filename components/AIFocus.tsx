@@ -32,10 +32,10 @@ export default function AIFocus() {
   useCardExchange(view, { cards: ".sap-card", track: ".rail-track" });
 
   return (
-    <div ref={section} id="ai" className="sap-solutions content-rail pinned-photo-rail manual-photo-rail photo-rail photo-rail-dark relative">
+    <div ref={section} id="ai" className="sap-solutions content-rail pinned-photo-rail manual-photo-rail photo-rail relative">
       <section className="rail-stage isolate flex flex-col justify-center overflow-hidden" aria-labelledby="sap-solutions-title">
         <div className="site-container sap-heading">
-          <h2 id="sap-solutions-title" className="hero-title text-3xl font-semibold text-white sm:text-5xl">AI-Powered SAP Solutions</h2>
+          <h2 id="sap-solutions-title" className="hero-title text-3xl font-semibold text-[var(--color-heading)] sm:text-5xl">AI-Powered SAP Solutions</h2>
           <p>From a smarter SAP core to the way your teams work. Explore what we can build together.</p>
         </div>
 

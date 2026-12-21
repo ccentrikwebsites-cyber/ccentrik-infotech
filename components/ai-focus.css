@@ -1,5 +1,5 @@
-.sap-solutions.photo-rail, .sap-solutions .rail-stage { background: #0b1b33; }
-.sap-heading p { margin-top: 16px; max-width: 620px; color: #c5d2df; font-size: 16px; line-height: 1.7; }
+.sap-solutions.photo-rail, .sap-solutions .rail-stage { background: #f0f6fc; }
+.sap-heading p { margin-top: 16px; max-width: 620px; color: var(--color-copy); font-size: 16px; line-height: 1.7; }
 .sap-solutions .rail-track { padding-block: 28px 20px; padding-inline: max(clamp(20px, 4vw, 48px), calc((100vw - 1300px) / 2 + 48px)); }
 .sap-solutions .rail-item { flex-shrink: 0; }
 .sap-solutions .sap-card {

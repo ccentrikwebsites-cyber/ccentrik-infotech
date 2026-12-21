@@ -8,7 +8,6 @@ import InsightsGrid from "@/components/InsightsGrid";
 import GlobeReach from "@/components/GlobeReach";
 import JourneyTower from "@/components/JourneyTower";
 import IndustriesStrip from "@/components/IndustriesStrip";
-import CompanyOverview from "@/components/CompanyOverview";
 import ContactForm from "@/components/ContactForm";
 import Clients from "@/components/Clients";
 import ImageBanner from "@/components/ImageBanner";
@@ -33,7 +32,6 @@ export default function Home() {
         {/* 7. Industries we serve */}
         <IndustriesStrip />
         <ImageBanner image="/img/premium/connected-progress.webp" alt="Blue and white light trails winding through a mountain landscape" title="A clearer path to what comes next." text="From SAP foundations to AI and connected applications, build your next chapter with a team that understands your business." href="/our-services" label="Explore our expertise" />
-        <CompanyOverview />
         {/* Our Journey: tower → 360° halls → year rooms (lib/journeyTower.ts) */}
         <JourneyTower />
         {/* 8. Insights */}
