@@ -1,4 +1,9 @@
 /* Homepage strips browse independently of vertical page scrolling. */
+/* Reserve space for raised cards, and let the shared frame loop own transforms. */
+.product-manual-all .product-card-list[data-card-exchange],
+.ins-row[data-card-exchange] { padding-top: 24px; }
+.manual-client-rail[data-card-exchange] .belt-track { padding-top: 24px; }
+[data-card-exchange] .ins-card, [data-card-exchange] .belt-face { transition-property: box-shadow, border-color; }
 .manual-photo-rail .rail-stage { position: relative; height: auto; padding-block: 64px 32px; }
 .manual-photo-rail .rail-view {
   overflow-x: auto;

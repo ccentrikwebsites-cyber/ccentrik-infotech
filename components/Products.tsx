@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { products, type Product } from "@/lib/products";
 import { useManualRail } from "@/lib/useManualRail";
+import { useCardExchange } from "@/lib/useCardExchange";
 import ProductPreview from "./ProductPreview";
 import VeloLogo from "./VeloLogo";
 import SelloraLogo from "./SelloraLogo";
@@ -25,6 +26,7 @@ function ProductCard({ product: p }: { product: Product }) {
 export default function Products() {
   const list = useRef<HTMLDivElement>(null);
   useManualRail(list);
+  useCardExchange(list, { cards: ".showcase-card" });
   const listId = useId();
   const [position, setPosition] = useState({ index: 0, prev: false, next: true });
   const updatePosition = () => {

@@ -1,6 +1,7 @@
 "use client";
 import { useRef } from "react";
 import { useManualRail } from "@/lib/useManualRail";
+import { useCardExchange } from "@/lib/useCardExchange";
 import { usePinnedPhotoRail } from "@/lib/usePinnedPhotoRail";
 import Link from "next/link";
 import Img from "./Img";
@@ -14,6 +15,7 @@ export default function IndustriesStrip() {
   const view = useRef<HTMLDivElement>(null);
   useManualRail(view);
   usePinnedPhotoRail(section, view);
+  useCardExchange(view, { cards: ".photo-card", track: ".rail-track" });
   return (
     <div ref={section} className="content-rail pinned-photo-rail manual-photo-rail photo-rail relative">
       <section className="rail-stage flex flex-col justify-center overflow-hidden pt-16 sm:pt-20">

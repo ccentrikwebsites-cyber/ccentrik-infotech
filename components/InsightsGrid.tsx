@@ -5,10 +5,12 @@ import { posts } from "@/lib/content";
 import { storyImages, uniqueImage } from "@/lib/editorial-images";
 import StoryCard from "./StoryCard";
 import { useManualRail } from "@/lib/useManualRail";
+import { useCardExchange } from "@/lib/useCardExchange";
 
 export default function InsightsGrid() {
   const ref = useRef<HTMLDivElement>(null);
   useManualRail(ref);
+  useCardExchange(ref, { cards: ".ins-card" });
   const carouselId = useId();
   const [position, setPosition] = useState({ start: 1, end: 3, prev: false, next: true });
 

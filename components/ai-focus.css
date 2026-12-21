@@ -1,0 +1,61 @@
+.sap-solutions.photo-rail, .sap-solutions .rail-stage { background: #0b1b33; }
+.sap-heading p { margin-top: 16px; max-width: 620px; color: #c5d2df; font-size: 16px; line-height: 1.7; }
+.sap-solutions .rail-track { padding-block: 28px 20px; padding-inline: max(clamp(20px, 4vw, 48px), calc((100vw - 1300px) / 2 + 48px)); }
+.sap-solutions .rail-item { flex-shrink: 0; }
+.sap-solutions .sap-card {
+  display: flex; flex-direction: column; width: clamp(310px, 29vw, 400px);
+  height: clamp(430px, calc(100svh - 320px), 480px); min-height: 0;
+  padding: 28px; overflow: hidden; border: 1px solid #d9e6f4; border-top: 3px solid #0a6cd8;
+  border-radius: 10px; background: #fff; color: var(--color-heading); text-decoration: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.sap-solutions .sap-service-brand { display: block; flex: 0 0 32px; width: 62px; height: 32px; overflow: hidden; }
+.sap-solutions .sap-service-brand-joule { width: 36px; }
+.sap-solutions .sap-card > .sap-card-copy { display: block; margin-top: 25px; }
+.sap-card-copy h3 { font-family: var(--font-display); font-size: 24px; font-weight: 650; line-height: 1.25; letter-spacing: -.025em; }
+.sap-card-copy > p { margin-top: 14px; font-size: 14px; line-height: 1.7; color: var(--color-copy); }
+.sap-service-points { display: grid; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e3e9f0; }
+.sap-service-points li { position: relative; padding-left: 14px; font-size: 13px; line-height: 1.45; color: var(--color-copy); }
+.sap-service-points li::before { position: absolute; left: 0; top: .55em; width: 4px; height: 4px; background: #0a6cd8; content: ""; }
+.sap-solutions .rail-card.sap-card > .sap-service-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; margin-top: auto; color: #0a6cd8; font-size: 14px; line-height: 1.5; font-weight: 600; }
+.sap-service-link > span { font-size: 21px; font-weight: 400; }
+.sap-card:hover { border-color: #0a6cd8; box-shadow: 0 8px 24px #00000012; }
+.sap-card:hover .sap-service-link { text-decoration: underline; text-underline-offset: 4px; }
+.sap-card:focus-visible, .sap-solutions .rail-view:focus-visible { outline: 3px solid #83c5ff; outline-offset: 4px; }
+.sap-solutions .photo-rail-buttons button { width: 44px; height: 44px; }
+@media (max-width: 767px) {
+  .sap-solutions .rail-stage { padding-block: 88px 20px; }
+  .sap-heading p { font-size: 14px; line-height: 1.65; margin-top: 14px; }
+  .sap-solutions .rail-item { display: flex; }
+  .sap-solutions .sap-card { width: min(86vw, 370px); height: auto; min-height: 465px; padding: 24px; }
+  .sap-solutions .rail-track { padding-block: 24px 18px; }
+  .sap-card-copy h3 { font-size: 23px; }
+  .sap-solutions .sap-card > .sap-card-copy { margin-top: 24px; }
+  .sap-service-points { margin-top: 20px; padding-top: 18px; }
+}
+@media (min-width: 768px) and (max-height: 740px) {
+  .sap-solutions[data-scroll-pinned="true"] .rail-stage { padding-block: 76px 10px; }
+  .sap-solutions .sap-heading p { display: none; }
+  .sap-solutions .sap-card { height: max(155px, calc(100svh - 245px)); padding: 22px 24px; }
+  .sap-solutions .rail-track { padding-block: 22px 14px; }
+  .sap-solutions .sap-card > .sap-card-copy { margin-top: 18px; }
+  .sap-card-copy h3 { font-size: 22px; }
+  .sap-card-copy > p { margin-top: 10px; line-height: 1.6; }
+  .sap-service-points { margin-top: 16px; padding-top: 14px; gap: 8px; }
+  .sap-solutions .rail-card.sap-card > .sap-service-link { padding-top: 16px; }
+}
+@media (min-width: 768px) and (max-height: 660px) {
+  .sap-solutions .sap-service-points { display: none; }
+}
+@media (min-width: 768px) and (max-height: 570px) {
+  .sap-solutions .sap-card-copy > p { display: none; }
+  .sap-solutions .sap-card { padding: 14px 20px; }
+  .sap-solutions .sap-card-copy h3 { font-size: 19px; }
+  .sap-solutions .sap-card > .sap-card-copy { margin-top: 12px; }
+  .sap-solutions .sap-heading h2 { font-size: 30px; }
+  .sap-solutions .photo-rail-controls { padding-bottom: 0; }
+  .sap-solutions .rail-card.sap-card > .sap-service-link { padding-top: 10px; font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sap-solutions .sap-card { transition: none; }
+}

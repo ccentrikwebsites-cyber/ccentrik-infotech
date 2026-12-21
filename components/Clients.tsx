@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { useManualRail } from "@/lib/useManualRail";
+import { useCardExchange } from "@/lib/useCardExchange";
 // Logos live in public/clients. To add a client, drop the file there and add a line here.
 // `dark` is for logos with white lettering.
 const clients: { name: string; file: string; dark?: boolean }[] = [
@@ -21,6 +22,7 @@ const clients: { name: string; file: string; dark?: boolean }[] = [
 export default function Clients() {
   const rail = useRef<HTMLDivElement>(null);
   useManualRail(rail);
+  useCardExchange(rail, { cards: ".belt-face", track: ".belt-track", loopGroup: ".belt-track > ul" });
   useEffect(() => {
     const el = rail.current;
     if (!el) return;
